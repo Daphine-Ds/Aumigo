@@ -1,0 +1,302 @@
+<!DOCTYPE html><html class="light" lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Aumigo - Entrar na Conta</title>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS with Forms and Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#763c00",
+            "primary": "#335331",
+            "on-tertiary-fixed": "#2f1400",
+            "secondary-container": "#fc9174",
+            "on-primary": "#ffffff",
+            "surface-variant": "#e2e2e5",
+            "secondary-fixed": "#ffdbd2",
+            "on-background": "#1a1c1e",
+            "on-tertiary-container": "#ffd9be",
+            "surface-bright": "#f9f9fb",
+            "on-tertiary": "#ffffff",
+            "surface-tint": "#466643",
+            "inverse-primary": "#abd0a5",
+            "primary-fixed-dim": "#abd0a5",
+            "primary-container": "#4a6b47",
+            "on-error": "#ffffff",
+            "secondary-fixed-dim": "#ffb4a1",
+            "surface-container-high": "#e8e8ea",
+            "surface-container-highest": "#e2e2e5",
+            "tertiary-container": "#935318",
+            "error": "#ba1a1a",
+            "tertiary-fixed": "#ffdcc4",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb780",
+            "on-surface-variant": "#424840",
+            "on-primary-fixed-variant": "#2e4e2d",
+            "surface-container-low": "#f3f3f6",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-container": "#742814",
+            "surface-dim": "#d9dadc",
+            "secondary": "#9a442d",
+            "on-secondary": "#ffffff",
+            "surface": "#f9f9fb",
+            "on-primary-container": "#c4eabd",
+            "on-secondary-fixed-variant": "#7c2e19",
+            "primary-fixed": "#c7edbf",
+            "outline": "#73796f",
+            "on-surface": "#1a1c1e",
+            "inverse-on-surface": "#f0f0f3",
+            "on-secondary-fixed": "#3c0800",
+            "surface-container": "#edeef0",
+            "outline-variant": "#c2c8bd",
+            "on-primary-fixed": "#022106",
+            "background": "#f9f9fb",
+            "inverse-surface": "#2f3133",
+            "on-tertiary-fixed-variant": "#6f3800",
+            "error-container": "#ffdad6"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-2xl": "4rem",
+            "space-lg": "1.5rem",
+            "gutter-sm": "1rem",
+            "space-md": "1rem",
+            "margin-lg": "4rem",
+            "margin": "1.5rem",
+            "space-xl": "2.5rem",
+            "gutter": "1.5rem",
+            "margin-md": "2.5rem",
+            "space-sm": "0.5rem",
+            "gutter-lg": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "display-hero-mobile": ["Plus Jakarta Sans"],
+            "display-hero": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "400" }],
+            "display-hero-mobile": ["38px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "800" }],
+            "display-hero": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "700" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .material-symbols-outlined.fill-icon {
+      font-variation-settings: 'FILL' 1;
+    }
+    /* Ambient warm shadows from Design System */
+    .shadow-level-1 {
+      box-shadow: 0 4px 20px -2px rgba(43, 45, 47, 0.04);
+    }
+    .shadow-level-2 {
+      box-shadow: 0 12px 28px -4px rgba(74, 107, 71, 0.08), 0 4px 12px -2px rgba(43, 45, 47, 0.03);
+    }
+    .shadow-level-3 {
+      box-shadow: 0 24px 48px -8px rgba(43, 45, 47, 0.12);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex flex-col justify-between selection:bg-primary-fixed selection:text-on-primary-fixed-variant">
+<!-- Mobile Safe Frame Wrapper / Max-Width Container -->
+<div class="w-full max-w-md mx-auto min-h-screen flex flex-col bg-surface-container-lowest shadow-level-1 sm:border sm:border-outline-variant/30 sm:my-4 sm:rounded-3xl sm:min-h-0 relative overflow-hidden">
+<!-- Decorative Warm Ambient Glow Behind Header -->
+<div class="absolute -top-16 -right-16 w-52 h-52 bg-primary-fixed/40 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute top-48 -left-20 w-44 h-44 bg-secondary-fixed/40 rounded-full blur-2xl pointer-events-none"></div>
+<!-- Top Navigation Bar -->
+<header class="w-full px-6 pt-6 pb-2 flex items-center justify-between relative z-10">
+<!-- Back Action Button -->
+<button aria-label="Voltar" class="w-11 h-11 rounded-full bg-surface-container-low border border-outline-variant/40 flex items-center justify-center text-on-surface active:scale-95 hover:bg-surface-container transition-all" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<!-- Brand Anchor: Aumigo with Green Paw -->
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-full bg-primary-fixed flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined fill-icon text-[20px]">pets</span>
+</div>
+<span class="text-headline-md font-headline-md font-extrabold text-primary tracking-tight">Aumigo</span>
+</div>
+<!-- Balance spacer to keep logo centered -->
+<div class="w-11 h-11 opacity-0 pointer-events-none"></div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 px-6 pt-4 pb-8 flex flex-col justify-start relative z-10">
+<!-- Welcome Header Section -->
+<div class="mt-2 mb-6">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed/60 text-on-primary-fixed-variant font-label-sm text-label-sm mb-3">
+<span class="material-symbols-outlined text-[14px] fill-icon">favorite</span>
+<span class="">Adote Amor</span>
+</div>
+<h1 class="text-headline-lg-mobile font-headline-lg-mobile text-on-surface tracking-tight font-extrabold">
+          Bem-vindo de volta! 🐾
+        </h1>
+<p class="text-body-md font-body-md text-on-surface-variant mt-2 leading-relaxed">
+          Entre para acompanhar seus processos de adoção e ver novos aumigos.
+        </p>
+</div>
+<!-- Quick Social Access Buttons -->
+<div class="grid grid-cols-2 gap-3 mb-6">
+<!-- Google Login -->
+<button class="h-12 px-4 rounded-2xl bg-surface-container-lowest border border-outline-variant/60 shadow-level-1 hover:border-primary-container text-on-surface font-label-md text-label-md flex items-center justify-center gap-2.5 active:scale-95 transition-all" type="button">
+<svg class="w-4 h-4" viewBox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"></path>
+</svg>
+<span class="">Google</span>
+</button>
+<!-- Apple Login -->
+<button class="h-12 px-4 rounded-2xl bg-surface-container-lowest border border-outline-variant/60 shadow-level-1 hover:border-primary-container text-on-surface font-label-md text-label-md flex items-center justify-center gap-2.5 active:scale-95 transition-all" type="button">
+<svg class="w-4 h-4 fill-current text-on-surface" viewBox="0 0 24 24">
+<path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 0.92-2.85-.9.04-2 .6-2.64 1.35-.57.65-1.06 1.71-.93 2.72 1 .08 2.03-.51 2.65-1.22z"></path>
+</svg>
+<span class="">Apple</span>
+</button>
+</div>
+<!-- Elegant Divider -->
+<div class="relative flex items-center justify-center mb-6">
+<div class="w-full border-t border-outline-variant/40"></div>
+<span class="absolute bg-surface-container-lowest px-4 text-body-sm font-body-sm text-outline">
+          ou entre com e-mail
+        </span>
+</div>
+<!-- Email & Password Login Form -->
+<form class="space-y-4" onsubmit="event.preventDefault()">
+<!-- Input: E-mail -->
+<div class="space-y-1.5">
+<label class="block text-label-md font-label-md text-on-surface" for="email-input">
+            E-mail cadastrado
+          </label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-outline absolute left-4 pointer-events-none text-[22px]">
+              mail
+            </span>
+<input class="w-full h-[52px] pl-12 pr-4 rounded-2xl bg-surface-container-lowest border border-outline-variant/60 text-on-surface font-body-md text-body-md placeholder:text-outline/70 focus:border-primary-container focus:ring-4 focus:ring-primary-container/15 transition-all outline-none" id="email-input" placeholder="seuemail@exemplo.com.br" type="email">
+</div>
+</div>
+<!-- Input: Password -->
+<div class="space-y-1.5">
+<label class="block text-label-md font-label-md text-on-surface" for="password-input">
+            Senha
+          </label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-outline absolute left-4 pointer-events-none text-[22px]">
+              lock
+            </span>
+<input class="w-full h-[52px] pl-12 pr-12 rounded-2xl bg-surface-container-lowest border border-outline-variant/60 text-on-surface font-body-md text-body-md placeholder:text-outline/70 focus:border-primary-container focus:ring-4 focus:ring-primary-container/15 transition-all outline-none" id="password-input" placeholder="Digite sua senha de acesso" type="password">
+<button aria-label="Alternar visibilidade da senha" class="absolute right-3.5 p-1 rounded-full text-outline hover:text-on-surface transition-colors flex items-center justify-center active:scale-95" id="toggle-password" type="button">
+<span class="material-symbols-outlined text-[20px]" id="password-eye-icon">
+                visibility
+              </span>
+</button>
+</div>
+</div>
+<!-- Helper Row: Remember Me & Forgot Password -->
+<div class="flex items-center justify-between pt-1">
+<label class="flex items-center gap-2 cursor-pointer select-none">
+<input checked="" class="w-4 h-4 rounded text-primary-container border-outline-variant/80 focus:ring-primary-container/30 focus:ring-offset-0" type="checkbox">
+<span class="text-body-sm font-body-sm text-on-surface-variant">
+              Lembrar de mim
+            </span>
+</label>
+<a class="text-body-sm font-body-sm font-semibold text-primary hover:text-primary-container transition-colors" href="#">
+            Esqueceu a senha?
+          </a>
+</div>
+<!-- Primary CTA: Entrar na minha conta -->
+<div class="pt-3">
+<button class="w-full h-[54px] rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-level-2 active:scale-[0.98] transition-all duration-200" type="submit">
+<span class="">Entrar na minha conta</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</form>
+<!-- NGO / Partner Shelters Card Support -->
+<div class="mt-6 p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed/80 flex items-center justify-center text-primary-container flex-shrink-0">
+<span class="material-symbols-outlined fill-icon text-[20px]">volunteer_activism</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface">É uma ONG ou protetor parceiro?</p>
+<a class="text-body-sm font-body-sm text-primary font-bold hover:underline inline-flex items-center gap-1" href="#">
+              Acesse o Portal de ONGs
+              <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Registration Invitation Link -->
+<div class="mt-6 text-center">
+<p class="text-body-md font-body-md text-on-surface-variant">
+          Ainda não faz parte?
+          <a class="font-bold text-secondary hover:text-on-secondary-container transition-colors ml-1" href="#">
+            Criar uma conta
+          </a>
+</p>
+</div>
+<!-- Warm Kinship Affection Sign-off -->
+
+</main>
+</div>
+<!-- Micro-interactions Script -->
+<script>
+    // Password visibility toggle
+    const togglePasswordBtn = document.getElementById('toggle-password');
+    const passwordInput = document.getElementById('password-input');
+    const passwordEyeIcon = document.getElementById('password-eye-icon');
+
+    if (togglePasswordBtn && passwordInput && passwordEyeIcon) {
+      togglePasswordBtn.addEventListener('click', () => {
+        const isPassword = passwordInput.getAttribute('type') === 'password';
+        passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+        passwordEyeIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+      });
+    }
+  </script>
+
+
+</body></html>

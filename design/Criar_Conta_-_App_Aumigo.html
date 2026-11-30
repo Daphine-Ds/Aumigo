@@ -1,0 +1,293 @@
+<!DOCTYPE html><html class="light" lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Criar Conta - Aumigo</title>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Verbatim Tailwind Configuration -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#763c00",
+            "primary": "#335331",
+            "on-tertiary-fixed": "#2f1400",
+            "secondary-container": "#fc9174",
+            "on-primary": "#ffffff",
+            "surface-variant": "#e2e2e5",
+            "secondary-fixed": "#ffdbd2",
+            "on-background": "#1a1c1e",
+            "on-tertiary-container": "#ffd9be",
+            "surface-bright": "#f9f9fb",
+            "on-tertiary": "#ffffff",
+            "surface-tint": "#466643",
+            "inverse-primary": "#abd0a5",
+            "primary-fixed-dim": "#abd0a5",
+            "primary-container": "#4a6b47",
+            "on-error": "#ffffff",
+            "secondary-fixed-dim": "#ffb4a1",
+            "surface-container-high": "#e8e8ea",
+            "surface-container-highest": "#e2e2e5",
+            "tertiary-container": "#935318",
+            "error": "#ba1a1a",
+            "tertiary-fixed": "#ffdcc4",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb780",
+            "on-surface-variant": "#424840",
+            "on-primary-fixed-variant": "#2e4e2d",
+            "surface-container-low": "#f3f3f6",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-container": "#742814",
+            "surface-dim": "#d9dadc",
+            "secondary": "#9a442d",
+            "on-secondary": "#ffffff",
+            "surface": "#f9f9fb",
+            "on-primary-container": "#c4eabd",
+            "on-secondary-fixed-variant": "#7c2e19",
+            "primary-fixed": "#c7edbf",
+            "outline": "#73796f",
+            "on-surface": "#1a1c1e",
+            "inverse-on-surface": "#f0f0f3",
+            "on-secondary-fixed": "#3c0800",
+            "surface-container": "#edeef0",
+            "outline-variant": "#c2c8bd",
+            "on-primary-fixed": "#022106",
+            "background": "#f9f9fb",
+            "inverse-surface": "#2f3133",
+            "on-tertiary-fixed-variant": "#6f3800",
+            "error-container": "#ffdad6"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-2xl": "4rem",
+            "space-lg": "1.5rem",
+            "gutter-sm": "1rem",
+            "space-md": "1rem",
+            "margin-lg": "4rem",
+            "margin": "1.5rem",
+            "space-xl": "2.5rem",
+            "gutter": "1.5rem",
+            "margin-md": "2.5rem",
+            "space-sm": "0.5rem",
+            "gutter-lg": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "display-hero-mobile": ["Plus Jakarta Sans"],
+            "display-hero": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "400" }],
+            "display-hero-mobile": ["38px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "800" }],
+            "display-hero": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "700" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    /* Ambient warm shadows matching design spec */
+    .shadow-warm-sm {
+      box-shadow: 0 4px 20px -2px rgba(43, 45, 47, 0.04);
+    }
+    .shadow-warm-md {
+      box-shadow: 0 12px 28px -4px rgba(74, 107, 71, 0.08), 0 4px 12px -2px rgba(43, 45, 47, 0.03);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex flex-col justify-between selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Main Container Mobile First -->
+<main class="w-full max-w-md mx-auto min-h-screen flex flex-col px-6 py-6 sm:px-8">
+<!-- Top Bar: Back & Brand Emblem -->
+<header class="flex items-center justify-between pt-2 pb-4">
+<button aria-label="Voltar" class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-lowest border border-outline-variant/40 text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all active:scale-95 shadow-warm-sm" type="button">
+<span class="material-symbols-outlined text-xl">arrow_back</span>
+</button>
+<!-- Brand Logo Micro Badge -->
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant/40 shadow-warm-sm">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">pets</span>
+<span class="font-headline-sm text-sm text-primary tracking-tight font-bold">Aumigo</span>
+</div>
+<!-- Balance element for symmetrical alignment -->
+<div class="w-10 h-10"></div>
+</header>
+<!-- Warm Welcome Header -->
+<section class="mt-2 mb-6">
+<div class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm mb-3">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="">Adote Amor</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tracking-tight">
+        Crie sua conta
+      </h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 leading-relaxed">
+        Junte-se a nós para transformar vidas e encontrar o seu novo aumigo.
+      </p>
+</section>
+<!-- Fast Social Login Options -->
+<section class="space-y-3 mb-6">
+<!-- Google Button -->
+<button class="w-full h-13 py-3.5 px-5 bg-surface-container-lowest border border-outline-variant/50 rounded-2xl flex items-center justify-center gap-3 text-on-surface font-label-lg text-label-lg shadow-warm-sm hover:border-primary-container transition-all active:scale-[0.99]" type="button">
+<svg class="w-5 h-5" viewBox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"></path>
+</svg>
+<span class="">Continuar com Google</span>
+</button>
+<!-- Apple Button -->
+<button class="w-full h-13 py-3.5 px-5 bg-surface-container-lowest border border-outline-variant/50 rounded-2xl flex items-center justify-center gap-3 text-on-surface font-label-lg text-label-lg shadow-warm-sm hover:border-primary-container transition-all active:scale-[0.99]" type="button">
+<svg class="w-5 h-5 fill-current text-on-surface" viewBox="0 0 170 170">
+<path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.67-7.81-11.94-14.3-5.77-8.79-10.37-18.77-13.82-29.93-3.46-11.16-5.19-21.78-5.19-31.86 0-14.53 3.65-26.68 10.96-36.46 7.3-9.78 16.71-14.78 28.22-15 4.91 0 10.4 1.25 16.48 3.75 6.08 2.5 10.23 3.8 12.44 3.91 1.95 0 6.33-1.47 13.13-4.41 6.8-2.94 12.87-4.25 18.23-3.92 13.9.76 24.62 5.68 32.16 14.75-12.28 7.4-18.3 17.61-18.06 30.64.22 10.22 4.13 18.75 11.74 25.59 7.61 6.84 16.52 10.65 26.74 11.41-2.28 7.39-5.16 14.52-8.63 21.39zM119.22 31.09c0-6.85 2.5-13.43 7.5-19.74 5-6.31 11.36-10.44 19.08-12.4 1.09 5.87.6 11.96-1.47 18.27-2.07 6.31-5.65 11.85-10.74 16.63-4.78 4.46-9.95 7.18-15.52 8.16-.33-1.63-.5-3.08-.5-4.35 0-2.17.55-4.36 1.65-6.57z"></path>
+</svg>
+<span class="">Continuar com Apple</span>
+</button>
+</section>
+<!-- Subtle Divider -->
+<div class="relative flex items-center justify-center my-3 w-full"><div class="flex-1 border-t border-outline-variant/40"></div><span class="bg-background px-4 font-body-sm text-body-sm text-on-surface-variant font-medium text-center">ou cadastre com seu e-mail</span><div class="flex-1 border-t border-outline-variant/40"></div></div>
+<!-- Registration Form -->
+<form class="space-y-4 mt-3" onsubmit="event.preventDefault();">
+<!-- Full Name -->
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface" for="name">Nome completo</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-outline text-xl pointer-events-none">person</span>
+<input class="w-full h-13 pl-12 pr-4 bg-surface-container-lowest border border-outline-variant/60 rounded-2xl text-on-surface font-body-md text-body-md placeholder:text-outline/70 focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all shadow-warm-sm" id="name" placeholder="Ex: Maria Clara Silva" required="" type="text">
+</div>
+</div>
+<!-- Email Address -->
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface" for="email">E-mail</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-outline text-xl pointer-events-none">mail</span>
+<input class="w-full h-13 pl-12 pr-4 bg-surface-container-lowest border border-outline-variant/60 rounded-2xl text-on-surface font-body-md text-body-md placeholder:text-outline/70 focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all shadow-warm-sm" id="email" placeholder="seuemail@exemplo.com" required="" type="email">
+</div>
+</div>
+<!-- Phone / WhatsApp with NGO Note -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="block font-label-md text-label-md text-on-surface" for="phone">Telefone / WhatsApp</label>
+<span class="font-label-sm text-label-sm text-primary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-xs">info</span>
+            Contato para adoção
+          </span>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-outline text-xl pointer-events-none">call</span>
+<input class="w-full h-13 pl-12 pr-4 bg-surface-container-lowest border border-outline-variant/60 rounded-2xl text-on-surface font-body-md text-body-md placeholder:text-outline/70 focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all shadow-warm-sm" id="phone" placeholder="(11) 98765-4321" required="" type="tel">
+</div>
+</div>
+<!-- Password Field with Visibility Toggle & Hint -->
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface" for="password">Senha</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-outline text-xl pointer-events-none">lock</span>
+<input class="w-full h-13 pl-12 pr-12 bg-surface-container-lowest border border-outline-variant/60 rounded-2xl text-on-surface font-body-md text-body-md placeholder:text-outline/70 focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all shadow-warm-sm" id="password" placeholder="Crie uma senha segura" required="" type="password">
+<button aria-label="Alternar visibilidade da senha" class="absolute right-4 text-outline hover:text-on-surface transition-colors p-1" onclick="togglePasswordVisibility()" type="button">
+<span class="material-symbols-outlined text-xl" id="password-toggle-icon">visibility</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-outline flex items-center gap-1.5 pt-1 pl-1">
+<span class="material-symbols-outlined text-sm text-primary">check_circle</span>
+          Mínimo de 8 caracteres com letras e números
+        </p>
+</div>
+<!-- Legal & Notification Checkboxes -->
+<div class="pt-2 space-y-3">
+<!-- Mandatory Terms -->
+<label class="flex items-start gap-3 cursor-pointer group select-none">
+<input class="mt-1 w-5 h-5 rounded-lg border-outline-variant text-primary-container focus:ring-primary-container/30 transition-colors" required="" type="checkbox">
+<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-surface leading-snug">
+            Concordo com os <a class="text-primary font-semibold hover:underline" href="#">Termos de Uso</a> e a <a class="text-primary font-semibold hover:underline" href="#">Política de Privacidade de Adoção Responsável</a>.
+          </span>
+</label>
+<!-- Optional Newsletter/Dicas -->
+<label class="flex items-start gap-3 cursor-pointer group select-none">
+<input checked="" class="mt-1 w-5 h-5 rounded-lg border-outline-variant text-primary-container focus:ring-primary-container/30 transition-colors" type="checkbox">
+<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-surface leading-snug">
+            Desejo receber dicas sobre cuidados, saúde animal e novos pets disponíveis para adoção.
+          </span>
+</label>
+</div>
+<!-- Primary Action CTA -->
+<div class="pt-3">
+<button class="w-full h-14 bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg rounded-full shadow-warm-md flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[0.98] transition-all duration-200" type="submit">
+<span class="">Criar minha conta</span>
+<span class="material-symbols-outlined text-xl">pets</span>
+</button>
+</div>
+</form>
+<!-- Trust Badge -->
+<div class="my-5 p-3 rounded-2xl bg-surface-container-low border border-outline-variant/30 flex items-center justify-center gap-2 text-center">
+<span class="material-symbols-outlined text-primary text-base">verified_user</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">
+        Seus dados estão protegidos • Plataforma 100% gratuita
+      </span>
+</div>
+<!-- Bottom Navigation Link (Login) -->
+<footer class="pb-4 pt-1 text-center">
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Já tem uma conta? 
+        <a class="font-label-lg text-label-lg text-primary hover:text-primary-container font-bold underline decoration-primary/40 underline-offset-4 transition-colors ml-1" href="#">
+          Entrar
+        </a>
+</p>
+</footer>
+</main>
+<!-- Interactive script for password visibility toggle -->
+<script>
+    function togglePasswordVisibility() {
+      const passwordInput = document.getElementById('password');
+      const toggleIcon = document.getElementById('password-toggle-icon');
+      
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.textContent = 'visibility_off';
+      } else {
+        passwordInput.type = 'password';
+        toggleIcon.textContent = 'visibility';
+      }
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>Splash Screen - Light Mode - App Aumigo</title>
+<!-- Tailwind CSS CDN with forms and container queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#F4F8F3',
+              100: '#E6F0E5',
+              200: '#C7E0C5',
+              400: '#7EAF7C',
+              500: '#5A9457',
+              600: '#467B44',
+              700: '#345D32',
+              800: '#254424',
+              900: '#172C16'
+            },
+            surface: {
+              page: '#FAF9F5',
+              card: '#FFFFFF',
+              border: '#E8E6DF'
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'San Francisco', 'Helvetica Neue', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<!-- Google Fonts: Inter/Poppins for modern typography -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style data-purpose="custom-typography">
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  </style>
+<style data-purpose="layout-effects">
+    /* Subtle glow for light background matching brand warmth */
+    .hero-glow {
+      background: radial-gradient(circle at 50% 28%, rgba(200, 230, 201, 0.35) 0%, rgba(250, 249, 245, 0) 70%);
+    }
+  </style>
+</head>
+<body class="bg-[#FAF9F5] text-zinc-800 flex justify-center items-center min-h-screen p-0 sm:p-4 select-none">
+<!-- BEGIN: MobileContainer -->
+<!-- iPhone 15 / modern iOS screen container mockup -->
+<main class="relative w-full max-w-[420px] h-[912px] max-h-screen sm:max-h-[912px] bg-[#FAF9F5] sm:rounded-[50px] shadow-2xl overflow-hidden flex flex-col justify-between border-0 sm:border-[8px] sm:border-zinc-900/10">
+<!-- Top Soft Ambient Glow -->
+<div aria-hidden="true" class="absolute inset-0 pointer-events-none hero-glow z-0"></div>
+<!-- BEGIN: StatusBarAndHeader -->
+<header class="relative z-10 pt-3 px-7 flex flex-col gap-2">
+<!-- iOS Native Status Bar -->
+<div class="flex justify-between items-center text-zinc-900 font-semibold text-[15px] pt-1">
+<span class="tracking-tight pl-1 font-medium">9:41</span>
+<div class="flex items-center space-x-1.5 pr-1">
+<!-- Cellular Signal Icon -->
+<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+<path d="M2 17h3v4H2v-4zm5-4h3v8H7v-8zm5-4h3v12h-3V9zm5-5h3v17h-3V4z"></path>
+</svg>
+<!-- Wifi Icon -->
+<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+<path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4zm0 3.3c3.78 0 7.22 1.48 9.77 3.93L12 19.04 2.23 11.23C4.78 8.78 8.22 7.3 12 7.3z"></path>
+</svg>
+<!-- Battery Icon -->
+<div class="flex items-center pl-0.5">
+<div class="w-6 h-3 rounded-[3.5px] border-[1.5px] border-zinc-900 p-0.5 flex items-center">
+<div class="w-full h-full bg-zinc-900 rounded-[1.5px]"></div>
+</div>
+<div class="w-0.5 h-1.5 bg-zinc-900 rounded-r-sm -ml-[0.5px]"></div>
+</div>
+</div>
+</div>
+<!-- Segmented Theme Pill Switch (Claro Active, Escuro Inactive) -->
+<div class="flex justify-center mt-2.5">
+<div class="inline-flex items-center p-1 bg-zinc-200/70 backdrop-blur-md rounded-full shadow-inner border border-zinc-300/40 text-xs">
+<!-- Active Claro Tab -->
+<button class="flex items-center space-x-1.5 px-3.5 py-1 rounded-full bg-white text-zinc-900 font-medium shadow-sm transition-all" type="button">
+<!-- Sun Icon -->
+<svg class="w-3.5 h-3.5 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
+<path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path>
+</svg>
+<span>Claro</span>
+</button>
+<!-- Inactive Escuro Tab -->
+<button class="flex items-center space-x-1.5 px-3.5 py-1 rounded-full text-zinc-500 hover:text-zinc-700 font-normal transition-all" type="button">
+<!-- Moon Icon -->
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Escuro</span>
+</button>
+</div>
+</div>
+</header>
+<!-- END: StatusBarAndHeader -->
+<!-- BEGIN: HeroCardSection -->
+<section class="relative z-10 px-7 flex flex-col items-center mt-3">
+<!-- Main Image Card Frame -->
+<div class="relative w-full max-w-[325px] h-[215px] rounded-[30px] overflow-hidden shadow-[0_12px_28px_-6px_rgba(40,55,30,0.18)] border border-stone-200/80 bg-stone-100">
+<!-- Dog and Cat sleeping together image -->
+<img alt="Cachorro resgatado e gatinho dormindo abraçados juntos em um cobertor aconchegante" class="w-full h-full object-cover object-center" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNUHywO0xWoomoDpDygteRo1VZ6W03pWvEs1B6lewryRw2sXYaxsvvjh5tpdj0Q7IkPCmEuaA13W5VyQZTOeFXO4m5xRowUVXLx2Wai_Rn9oqCDPfQa10Q-ouwD8kEvKc1Ejt76cR6g0b0gb0SW5Sh4rlRAN1Bc3qBH9gCw1yS6wYmVsY8fLVNWAQ6aO04BIFdQZobf0znkrBshcm7PkRl94SiOFfPCUZT72R56eg">
+<!-- Badge Overlay "AMOR REAL" in bottom-right -->
+<div class="absolute bottom-3 right-3 bg-black/60 backdrop-blur-md text-white text-[11px] font-semibold px-3 py-1.5 rounded-full flex items-center space-x-1.5 tracking-wider shadow-sm border border-white/20">
+<svg class="w-3.5 h-3.5 text-rose-400 fill-current" viewBox="0 0 24 24">
+<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+</svg>
+<span class="uppercase tracking-widest text-[10px]">Amor Real</span>
+</div>
+</div>
+</section>
+<!-- END: HeroCardSection -->
+<!-- BEGIN: ContentAndTrustBadges -->
+<section class="relative z-10 px-6 flex flex-col items-center text-center mt-2">
+<!-- Pill Badge: ADOTE COM AMOR -->
+<div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-[11px] font-semibold tracking-wider uppercase mb-3 shadow-xs">
+<svg class="w-3.5 h-3.5 fill-emerald-700" viewBox="0 0 24 24">
+<!-- Paw print icon -->
+<path d="M12 13.5c-1.6 0-3 1.2-3 2.8 0 1.8 1.4 3.2 3 3.2s3-1.4 3-3.2c0-1.6-1.4-2.8-3-2.8zm-5.2-3.1c-.9 0-1.8.8-1.8 1.9 0 1.2.9 2.1 1.8 2.1s1.8-.9 1.8-2.1c0-1.1-.9-1.9-1.8-1.9zm10.4 0c-.9 0-1.8.8-1.8 1.9 0 1.2.9 2.1 1.8 2.1s1.8-.9 1.8-2.1c0-1.1-.9-1.9-1.8-1.9zm-8.7-4.1c-.9 0-1.6.8-1.6 1.9 0 1.1.7 2 1.6 2s1.6-.9 1.6-2c0-1.1-.7-1.9-1.6-1.9zm7 0c-.9 0-1.6.8-1.6 1.9 0 1.1.7 2 1.6 2s1.6-.9 1.6-2c0-1.1-.7-1.9-1.6-1.9z"></path>
+</svg>
+<span class="tracking-wide text-emerald-800 font-bold">Adote com Amor</span>
+</div>
+<!-- App Brand Title -->
+<h1 class="text-[44px] leading-tight font-extrabold text-[#4F8A4B] tracking-tight mb-0.5">
+        Aumigo
+      </h1>
+<!-- Main Heading / Headline -->
+<h2 class="text-[20px] font-bold text-zinc-900 tracking-tight leading-snug max-w-[280px]">
+        Encontre seu novo melhor amigo
+      </h2>
+<!-- Description Subtitle -->
+<p class="text-[13.5px] leading-relaxed text-zinc-600 max-w-[290px] mt-2 font-normal">
+        Adoção responsável &amp; conexão de corações para transformar vidas.
+      </p>
+<!-- Trust Badges Row -->
+<div class="flex items-center justify-center space-x-2.5 mt-4">
+<!-- Badge 1: Lares Verificados -->
+<div class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-white border border-stone-200 text-stone-700 text-[11px] font-medium shadow-xs">
+<!-- Checkmark Badge Icon -->
+<svg class="w-3.5 h-3.5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
+<path clip-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" fill-rule="evenodd"></path>
+</svg>
+<span class="font-medium text-stone-700">Lares Verificados</span>
+</div>
+<!-- Badge 2: 100% Gratuito -->
+<div class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-white border border-stone-200 text-stone-700 text-[11px] font-medium shadow-xs">
+<!-- Gift / Free Heart Icon -->
+<svg class="w-3.5 h-3.5 text-amber-600" fill="currentColor" viewBox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3c0 .3.05.58.13.84A4 4 0 0 0 6 9v2H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-2V9a4 4 0 0 0-3.13-3.16c.08-.26.13-.54.13-.84a3 3 0 0 0-3-3zm-1 3a1 1 0 1 1 2 0v1h-2V5zm-4 4a2 2 0 0 1 4 0v2H7V9zm10 2h-4V9a2 2 0 0 1 4 0v2zM4 13h16v2H4v-2zm1 4v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4h-2v4H7v-4H5z"></path>
+</svg>
+<span class="font-medium text-stone-700">100% Gratuito</span>
+</div>
+</div>
+</section>
+<!-- END: ContentAndTrustBadges -->
+<!-- BEGIN: CallToActionsAndFooter -->
+<footer class="relative z-10 px-7 pb-3 flex flex-col items-center">
+<!-- Action Buttons Container -->
+<div class="w-full flex flex-col space-y-3">
+<!-- Primary Action Button: Criar Conta -->
+<button class="w-full h-[58px] bg-[#6DAA68] hover:bg-[#5E9B59] active:scale-[0.98] transition-all duration-150 rounded-full flex items-center justify-center text-zinc-950 font-bold text-[17px] shadow-sm tracking-normal" type="button">
+<span>Criar Conta</span>
+<svg class="w-5 h-5 ml-2 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Secondary Action Button: Já tenho uma conta / Entrar -->
+<button class="w-full h-[58px] bg-white/80 hover:bg-white active:scale-[0.98] transition-all duration-150 rounded-full border border-stone-300/90 text-stone-800 font-semibold text-[16px] shadow-xs flex items-center justify-center" type="button">
+<span>Já tenho uma conta / Entrar</span>
+</button>
+</div>
+<!-- App Mission & Version Notes -->
+<div class="text-center mt-5 mb-2">
+<p class="text-[12px] text-stone-500 font-normal">
+          Conectando famílias a vidas que transformam.
+        </p>
+<p class="text-[11px] text-stone-400 mt-0.5">
+          Feito com amor • v1.0.4
+        </p>
+</div>
+<!-- iOS Home Bar Indicator -->
+<div aria-hidden="true" class="w-32 h-1 bg-stone-400/80 rounded-full mt-2 mb-1"></div>
+</footer>
+<!-- END: CallToActionsAndFooter -->
+</main>
+<!-- END: MobileContainer -->
+
+
+</body></html>

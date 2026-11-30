@@ -1,0 +1,373 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 0. Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 1. Global Hardened Primitives
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedSignedIn() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isVerifiedSignedIn() && request.auth.uid == userId;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedSignedIn() && request.auth.token.email == 'sivieridaphine069@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedSignedIn() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // 2. Entity Validation Blueprints (Anti-Update-Gap)
+    function isValidReadinessMap(m) {
+      return m is map
+        && m.keys().hasAll(['p1', 'p2', 'p3', 'p4'])
+        && m.keys().hasOnly(['p1', 'p2', 'p3', 'p4'])
+        && m.p1 is bool && m.p2 is bool && m.p3 is bool && m.p4 is bool;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'name', 'email', 'phone', 'neighborhood', 'city',
+          'memberSince', 'avatarUrl', 'verified', 'favoritePetIds',
+          'readinessPillars', 'isDark', 'notifyNewPets', 'notifyProcess',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'name', 'email', 'phone', 'neighborhood', 'city',
+          'memberSince', 'avatarUrl', 'verified', 'favoritePetIds',
+          'readinessPillars', 'isDark', 'notifyNewPets', 'notifyProcess',
+          'createdAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.phone is string && data.phone.size() <= 40
+        && data.neighborhood is string && data.neighborhood.size() <= 100
+        && data.city is string && data.city.size() <= 100
+        && data.memberSince is string && data.memberSince.size() <= 40
+        && data.avatarUrl is string && data.avatarUrl.size() <= 1000
+        && data.verified is bool
+        && data.favoritePetIds is list && data.favoritePetIds.size() <= 50
+        && (data.favoritePetIds.size() == 0 || (data.favoritePetIds[0] is string && data.favoritePetIds[0].size() <= 64))
+        && isValidReadinessMap(data.readinessPillars)
+        && data.isDark is bool
+        && data.notifyNewPets is bool
+        && data.notifyProcess is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDraft(data, userId, petId) {
+      return data.keys().hasAll([
+          'userId', 'petId', 'fullName', 'phone', 'neighborhood', 'city',
+          'housingType', 'otherPets', 'household', 'motivation', 'aloneTime',
+          'walkRoutine', 'sleepSpot', 'vetBudgetAgreed', 'emergencyNetworkAgreed',
+          'adaptationPlan', 'termsAccepted', 'whatsappAuthorized', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'petId', 'fullName', 'phone', 'neighborhood', 'city',
+          'housingType', 'otherPets', 'household', 'motivation', 'aloneTime',
+          'walkRoutine', 'sleepSpot', 'vetBudgetAgreed', 'emergencyNetworkAgreed',
+          'adaptationPlan', 'termsAccepted', 'whatsappAuthorized', 'createdAt', 'updatedAt'
+        ])
+        && data.userId is string && data.userId == userId && isValidId(data.userId)
+        && data.petId is string && data.petId == petId && isValidId(data.petId)
+        && data.fullName is string && data.fullName.size() <= 120
+        && data.phone is string && data.phone.size() <= 40
+        && data.neighborhood is string && data.neighborhood.size() <= 100
+        && data.city is string && data.city.size() <= 100
+        && data.housingType in ['casa_quintal', 'apartamento_telas', 'casa_aberta', 'outro']
+        && data.otherPets in ['cao', 'gato', 'ambos', 'nenhum']
+        && data.household in ['adultos_criancas', 'apenas_adultos', 'moro_sozinho']
+        && data.motivation is string && data.motivation.size() <= 600
+        && data.aloneTime in ['home_office', '2_4_horas', '4_6_horas', 'mais_6_horas']
+        && data.walkRoutine in ['1_vez', '2_3_vezes', 'mais_3_vezes']
+        && data.sleepSpot in ['dentro_quarto', 'area_interna', 'varanda_coberta']
+        && data.vetBudgetAgreed is bool
+        && data.emergencyNetworkAgreed is bool
+        && data.adaptationPlan is string && data.adaptationPlan.size() <= 600
+        && data.termsAccepted is bool
+        && data.whatsappAuthorized is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProposal(data) {
+      return data.keys().hasAll([
+          'userId', 'protocol', 'petId', 'petName', 'petImage', 'petMeta',
+          'ngoName', 'submittedAt', 'currentStep', 'statusLabel', 'stepSubtitle',
+          'progressPercent', 'fullName', 'phone', 'neighborhood', 'city',
+          'housingType', 'otherPets', 'household', 'motivation', 'aloneTime',
+          'walkRoutine', 'sleepSpot', 'vetBudgetAgreed', 'emergencyNetworkAgreed',
+          'adaptationPlan', 'termsAccepted', 'whatsappAuthorized', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'protocol', 'petId', 'petName', 'petImage', 'petMeta',
+          'ngoName', 'submittedAt', 'currentStep', 'statusLabel', 'stepSubtitle',
+          'progressPercent', 'fullName', 'phone', 'neighborhood', 'city',
+          'housingType', 'otherPets', 'household', 'motivation', 'aloneTime',
+          'walkRoutine', 'sleepSpot', 'vetBudgetAgreed', 'emergencyNetworkAgreed',
+          'adaptationPlan', 'termsAccepted', 'whatsappAuthorized', 'createdAt', 'updatedAt'
+        ])
+        && data.userId is string && isValidId(data.userId)
+        && data.protocol is string && data.protocol.size() >= 5 && data.protocol.size() <= 32
+        && data.protocol.matches('^#AUM-[0-9]{4}-[0-9]{4}$')
+        && data.petId is string && data.petId.size() >= 1 && data.petId.size() <= 64 && isValidId(data.petId)
+        && data.petName is string && data.petName.size() >= 1 && data.petName.size() <= 80
+        && data.petImage is string && data.petImage.size() <= 1000
+        && data.petMeta is string && data.petMeta.size() <= 120
+        && data.ngoName is string && data.ngoName.size() >= 1 && data.ngoName.size() <= 120
+        && data.submittedAt is string && data.submittedAt.size() >= 1 && data.submittedAt.size() <= 60
+        && data.currentStep is int && data.currentStep >= 1 && data.currentStep <= 4
+        && data.statusLabel in ['Em Análise pela ONG', 'Entrevista Agendada', 'Aprovada', 'Cancelada']
+        && data.stepSubtitle is string && data.stepSubtitle.size() >= 1 && data.stepSubtitle.size() <= 120
+        && data.progressPercent is int && data.progressPercent >= 0 && data.progressPercent <= 100
+        && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 120
+        && data.phone is string && data.phone.size() >= 1 && data.phone.size() <= 40
+        && data.neighborhood is string && data.neighborhood.size() >= 1 && data.neighborhood.size() <= 100
+        && data.city is string && data.city.size() >= 1 && data.city.size() <= 100
+        && data.housingType in ['casa_quintal', 'apartamento_telas', 'casa_aberta', 'outro']
+        && data.otherPets in ['cao', 'gato', 'ambos', 'nenhum']
+        && data.household in ['adultos_criancas', 'apenas_adultos', 'moro_sozinho']
+        && data.motivation is string && data.motivation.size() <= 600
+        && data.aloneTime in ['home_office', '2_4_horas', '4_6_horas', 'mais_6_horas']
+        && data.walkRoutine in ['1_vez', '2_3_vezes', 'mais_3_vezes']
+        && data.sleepSpot in ['dentro_quarto', 'area_interna', 'varanda_coberta']
+        && data.vetBudgetAgreed is bool
+        && data.emergencyNetworkAgreed is bool
+        && data.adaptationPlan is string && data.adaptationPlan.size() <= 600
+        && data.termsAccepted is bool && data.termsAccepted == true
+        && data.whatsappAuthorized is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidReview(data) {
+      return data.keys().hasAll([
+          'authorId', 'authorTitle', 'petSubtitle', 'category', 'rating',
+          'quote', 'ngoName', 'avatarUrl', 'helpfulCount', 'hasPhoto',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'authorId', 'authorTitle', 'petSubtitle', 'category', 'rating',
+          'quote', 'ngoName', 'avatarUrl', 'photoUrl', 'helpfulCount', 'hasPhoto',
+          'createdAt', 'updatedAt'
+        ])
+        && data.authorId is string && isValidId(data.authorId)
+        && data.authorTitle is string && data.authorTitle.size() >= 1 && data.authorTitle.size() <= 100
+        && data.petSubtitle is string && data.petSubtitle.size() >= 1 && data.petSubtitle.size() <= 100
+        && data.category in ['cachorro', 'gato']
+        && data.rating is int && data.rating >= 1 && data.rating <= 5
+        && data.quote is string && data.quote.size() >= 5 && data.quote.size() <= 800
+        && data.ngoName is string && data.ngoName.size() >= 1 && data.ngoName.size() <= 120
+        && data.avatarUrl is string && data.avatarUrl.size() <= 1000
+        && (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 1000))
+        && data.helpfulCount is int && data.helpfulCount >= 0 && data.helpfulCount <= 1000000
+        && data.hasPhoto is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidHelpfulVote(data, userId) {
+      return data.keys().hasAll(['userId', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'createdAt'])
+        && data.userId is string && data.userId == userId && isValidId(data.userId)
+        && data.createdAt is timestamp;
+    }
+
+    // 3. Collection Match Blocks
+
+    // /users/{userId} - Private PII & user state (Owner or Admin only)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if false;
+
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'phone', 'neighborhood', 'city', 'avatarUrl',
+          'favoritePetIds', 'readinessPillars', 'isDark',
+          'notifyNewPets', 'notifyProcess', 'updatedAt'
+        ]);
+
+      allow delete: if false;
+
+      // /users/{userId}/drafts/{petId} - Master Gate checks parent /users/{userId}
+      match /drafts/{petId} {
+        allow get: if isValidId(userId) && isValidId(petId)
+          && isOwner(userId)
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid;
+
+        allow list: if isOwner(userId) && existing().userId == request.auth.uid;
+
+        allow create: if isValidId(userId) && isValidId(petId)
+          && isOwner(userId)
+          && isValidDraft(incoming(), userId, petId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid;
+
+        allow update: if isValidId(userId) && isValidId(petId)
+          && isOwner(userId)
+          && isValidDraft(incoming(), userId, petId)
+          && incoming().userId == existing().userId
+          && incoming().petId == existing().petId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'fullName', 'phone', 'neighborhood', 'city',
+            'housingType', 'otherPets', 'household', 'motivation', 'aloneTime',
+            'walkRoutine', 'sleepSpot', 'vetBudgetAgreed', 'emergencyNetworkAgreed',
+            'adaptationPlan', 'termsAccepted', 'whatsappAuthorized', 'updatedAt'
+          ])
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid;
+
+        allow delete: if isValidId(userId) && isValidId(petId)
+          && isOwner(userId)
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid;
+      }
+    }
+
+    // /proposals/{proposalId} - Submitted adoption proposals (Owner or Admin)
+    match /proposals/{proposalId} {
+      allow get: if isValidId(proposalId)
+        && (isOwner(existing().userId) || isAdmin());
+
+      allow list: if isVerifiedSignedIn()
+        && (existing().userId == request.auth.uid || isBootstrappedAdmin());
+
+      allow create: if isVerifiedSignedIn()
+        && isValidId(proposalId)
+        && isValidProposal(incoming())
+        && incoming().userId == request.auth.uid
+        && incoming().currentStep == 2
+        && incoming().statusLabel == 'Em Análise pela ONG'
+        && incoming().progressPercent == 50
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedSignedIn()
+        && isValidId(proposalId)
+        && isValidProposal(incoming())
+        && incoming().userId == existing().userId
+        && incoming().protocol == existing().protocol
+        && incoming().petId == existing().petId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin()
+          || (
+            isOwner(existing().userId)
+            && !(existing().statusLabel in ['Aprovada', 'Cancelada'])
+            && incoming().statusLabel == 'Cancelada'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['statusLabel', 'stepSubtitle', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isAdmin() && isValidId(proposalId);
+    }
+
+    // /reviews/{reviewId} - Public non-PII community adoption stories
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId);
+      allow list: if existing().helpfulCount >= 0;
+
+      allow create: if isVerifiedSignedIn()
+        && isValidId(reviewId)
+        && isValidReview(incoming())
+        && incoming().authorId == request.auth.uid
+        && incoming().helpfulCount == 1
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedSignedIn()
+        && isValidId(reviewId)
+        && isValidReview(incoming())
+        && incoming().authorId == existing().authorId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin()
+          || (
+            isOwner(existing().authorId)
+            && incoming().diff(existing()).affectedKeys().hasOnly(['quote', 'rating', 'updatedAt'])
+          )
+          || (
+            incoming().diff(existing()).affectedKeys().hasOnly(['helpfulCount', 'updatedAt'])
+            && (
+              (
+                incoming().helpfulCount == existing().helpfulCount + 1
+                && !exists(/databases/$(database)/documents/reviews/$(reviewId)/helpful/$(request.auth.uid))
+                && existsAfter(/databases/$(database)/documents/reviews/$(reviewId)/helpful/$(request.auth.uid))
+              )
+              || (
+                incoming().helpfulCount == existing().helpfulCount - 1
+                && exists(/databases/$(database)/documents/reviews/$(reviewId)/helpful/$(request.auth.uid))
+                && !existsAfter(/databases/$(database)/documents/reviews/$(reviewId)/helpful/$(request.auth.uid))
+              )
+            )
+          )
+        );
+
+      allow delete: if isValidId(reviewId) && (isOwner(existing().authorId) || isAdmin());
+
+      // /reviews/{reviewId}/helpful/{userId} - Atomic helpful marker
+      match /helpful/{userId} {
+        allow get: if isValidId(reviewId) && isValidId(userId) && isOwner(userId);
+        allow list: if isValidId(reviewId) && isVerifiedSignedIn() && existing().userId == request.auth.uid;
+
+        allow create: if isValidId(reviewId) && isValidId(userId)
+          && isOwner(userId)
+          && isValidHelpfulVote(incoming(), userId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/reviews/$(reviewId))
+          && getAfter(/databases/$(database)/documents/reviews/$(reviewId)).data.helpfulCount
+             == get(/databases/$(database)/documents/reviews/$(reviewId)).data.helpfulCount + 1;
+
+        allow update: if false;
+
+        allow delete: if isValidId(reviewId) && isValidId(userId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/reviews/$(reviewId))
+          && getAfter(/databases/$(database)/documents/reviews/$(reviewId)).data.helpfulCount
+             == get(/databases/$(database)/documents/reviews/$(reviewId)).data.helpfulCount - 1;
+      }
+    }
+  }
+}

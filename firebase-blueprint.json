@@ -1,0 +1,351 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private profile, favorites, readiness checklist, and preferences for an authenticated Aumigo adopter.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "neighborhood": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "memberSince": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "favoritePetIds": {
+          "type": "array",
+          "description": "Bounded list of up to 50 favorited pet IDs."
+        },
+        "readinessPillars": {
+          "type": "object"
+        },
+        "isDark": {
+          "type": "boolean"
+        },
+        "notifyNewPets": {
+          "type": "boolean"
+        },
+        "notifyProcess": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "email",
+        "phone",
+        "neighborhood",
+        "city",
+        "memberSince",
+        "avatarUrl",
+        "verified",
+        "favoritePetIds",
+        "readinessPillars",
+        "isDark",
+        "notifyNewPets",
+        "notifyProcess",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdoptionDraft": {
+      "title": "AdoptionDraft",
+      "description": "Saved in-progress adoption proposal draft owned by a user for a specific pet.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "petId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "neighborhood": { "type": "string", "maxLength": 100 },
+        "city": { "type": "string", "maxLength": 100 },
+        "housingType": {
+          "type": "string",
+          "enum": ["casa_quintal", "apartamento_telas", "casa_aberta", "outro"]
+        },
+        "otherPets": {
+          "type": "string",
+          "enum": ["cao", "gato", "ambos", "nenhum"]
+        },
+        "household": {
+          "type": "string",
+          "enum": ["adultos_criancas", "apenas_adultos", "moro_sozinho"]
+        },
+        "motivation": { "type": "string", "maxLength": 600 },
+        "aloneTime": {
+          "type": "string",
+          "enum": ["home_office", "2_4_horas", "4_6_horas", "mais_6_horas"]
+        },
+        "walkRoutine": {
+          "type": "string",
+          "enum": ["1_vez", "2_3_vezes", "mais_3_vezes"]
+        },
+        "sleepSpot": {
+          "type": "string",
+          "enum": ["dentro_quarto", "area_interna", "varanda_coberta"]
+        },
+        "vetBudgetAgreed": { "type": "boolean" },
+        "emergencyNetworkAgreed": { "type": "boolean" },
+        "adaptationPlan": { "type": "string", "maxLength": 600 },
+        "termsAccepted": { "type": "boolean" },
+        "whatsappAuthorized": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "petId",
+        "fullName",
+        "phone",
+        "neighborhood",
+        "city",
+        "housingType",
+        "otherPets",
+        "household",
+        "motivation",
+        "aloneTime",
+        "walkRoutine",
+        "sleepSpot",
+        "vetBudgetAgreed",
+        "emergencyNetworkAgreed",
+        "adaptationPlan",
+        "termsAccepted",
+        "whatsappAuthorized",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdoptionProposal": {
+      "title": "AdoptionProposal",
+      "description": "Submitted adoption proposal with protocol number, status tracking, and adopter contact details.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "protocol": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 32,
+          "pattern": "^#AUM-[0-9]{4}-[0-9]{4}$"
+        },
+        "petId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "petName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "petImage": { "type": "string", "maxLength": 1000 },
+        "petMeta": { "type": "string", "maxLength": 120 },
+        "ngoName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "submittedAt": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "currentStep": { "type": "integer" },
+        "statusLabel": {
+          "type": "string",
+          "enum": ["Em Análise pela ONG", "Entrevista Agendada", "Aprovada", "Cancelada"]
+        },
+        "stepSubtitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "progressPercent": { "type": "integer" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "neighborhood": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "housingType": {
+          "type": "string",
+          "enum": ["casa_quintal", "apartamento_telas", "casa_aberta", "outro"]
+        },
+        "otherPets": {
+          "type": "string",
+          "enum": ["cao", "gato", "ambos", "nenhum"]
+        },
+        "household": {
+          "type": "string",
+          "enum": ["adultos_criancas", "apenas_adultos", "moro_sozinho"]
+        },
+        "motivation": { "type": "string", "maxLength": 600 },
+        "aloneTime": {
+          "type": "string",
+          "enum": ["home_office", "2_4_horas", "4_6_horas", "mais_6_horas"]
+        },
+        "walkRoutine": {
+          "type": "string",
+          "enum": ["1_vez", "2_3_vezes", "mais_3_vezes"]
+        },
+        "sleepSpot": {
+          "type": "string",
+          "enum": ["dentro_quarto", "area_interna", "varanda_coberta"]
+        },
+        "vetBudgetAgreed": { "type": "boolean" },
+        "emergencyNetworkAgreed": { "type": "boolean" },
+        "adaptationPlan": { "type": "string", "maxLength": 600 },
+        "termsAccepted": { "type": "boolean" },
+        "whatsappAuthorized": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "protocol",
+        "petId",
+        "petName",
+        "petImage",
+        "petMeta",
+        "ngoName",
+        "submittedAt",
+        "currentStep",
+        "statusLabel",
+        "stepSubtitle",
+        "progressPercent",
+        "fullName",
+        "phone",
+        "neighborhood",
+        "city",
+        "housingType",
+        "otherPets",
+        "household",
+        "motivation",
+        "aloneTime",
+        "walkRoutine",
+        "sleepSpot",
+        "vetBudgetAgreed",
+        "emergencyNetworkAgreed",
+        "adaptationPlan",
+        "termsAccepted",
+        "whatsappAuthorized",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ReviewStory": {
+      "title": "ReviewStory",
+      "description": "Public adoption story and NGO review without PII.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorTitle": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "petSubtitle": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "enum": ["cachorro", "gato"] },
+        "rating": { "type": "integer" },
+        "quote": { "type": "string", "minLength": 5, "maxLength": 800 },
+        "ngoName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "avatarUrl": { "type": "string", "maxLength": 1000 },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "helpfulCount": { "type": "integer" },
+        "hasPhoto": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "authorId",
+        "authorTitle",
+        "petSubtitle",
+        "category",
+        "rating",
+        "quote",
+        "ngoName",
+        "avatarUrl",
+        "helpfulCount",
+        "hasPhoto",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ReviewHelpfulVote": {
+      "title": "ReviewHelpfulVote",
+      "description": "Marker document recording that a verified user found a review helpful.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private adopter profile, favorites, readiness progress, and notification preferences."
+    },
+    "/users/{userId}/drafts/{petId}": {
+      "schema": { "$ref": "#/entities/AdoptionDraft" },
+      "description": "Adoption proposal drafts per pet owned by the user."
+    },
+    "/proposals/{proposalId}": {
+      "schema": { "$ref": "#/entities/AdoptionProposal" },
+      "description": "Submitted adoption proposals with protocol tracking and status lifecycle."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ReviewStory" },
+      "description": "Public community adoption reviews and stories."
+    },
+    "/reviews/{reviewId}/helpful/{userId}": {
+      "schema": { "$ref": "#/entities/ReviewHelpfulVote" },
+      "description": "Atomic helpful vote markers linked to reviews."
+    }
+  }
+}

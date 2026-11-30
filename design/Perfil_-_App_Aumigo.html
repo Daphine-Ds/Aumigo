@@ -1,0 +1,445 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Meu Perfil - Aumigo</title>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-fixed": "#2f1400",
+            "on-background": "#1a1c1e",
+            "primary-fixed": "#c7edbf",
+            "surface-dim": "#d9dadc",
+            "secondary-fixed-dim": "#ffb4a1",
+            "on-tertiary-fixed-variant": "#6f3800",
+            "tertiary-container": "#935318",
+            "secondary": "#9a442d",
+            "background": "#f9f9fb",
+            "secondary-fixed": "#ffdbd2",
+            "on-surface": "#1a1c1e",
+            "tertiary": "#763c00",
+            "surface-container-lowest": "#ffffff",
+            "on-error": "#ffffff",
+            "outline-variant": "#c2c8bd",
+            "primary-container": "#4a6b47",
+            "on-tertiary-container": "#ffd9be",
+            "primary-fixed-dim": "#abd0a5",
+            "on-secondary": "#ffffff",
+            "surface-container-low": "#f3f3f6",
+            "on-surface-variant": "#424840",
+            "on-primary-container": "#c4eabd",
+            "on-primary-fixed-variant": "#2e4e2d",
+            "surface-variant": "#e2e2e5",
+            "on-primary": "#ffffff",
+            "outline": "#73796f",
+            "on-secondary-fixed-variant": "#7c2e19",
+            "surface-container-high": "#e8e8ea",
+            "tertiary-fixed": "#ffdcc4",
+            "surface-container": "#edeef0",
+            "surface": "#f9f9fb",
+            "inverse-surface": "#2f3133",
+            "surface-container-highest": "#e2e2e5",
+            "on-secondary-container": "#742814",
+            "surface-bright": "#f9f9fb",
+            "surface-tint": "#466643",
+            "on-error-container": "#93000a",
+            "error-container": "#ffdad6",
+            "inverse-on-surface": "#f0f0f3",
+            "tertiary-fixed-dim": "#ffb780",
+            "error": "#ba1a1a",
+            "secondary-container": "#fc9174",
+            "primary": "#335331",
+            "on-primary-fixed": "#022106",
+            "inverse-primary": "#abd0a5",
+            "on-tertiary": "#ffffff",
+            "on-secondary-fixed": "#3c0800"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter-sm": "1rem",
+            "space-lg": "1.5rem",
+            "margin-lg": "4rem",
+            "space-2xl": "4rem",
+            "margin-md": "2.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem",
+            "gutter": "1.5rem",
+            "gutter-lg": "2rem",
+            "margin": "1.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "label-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "display-hero-mobile": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "display-hero": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+            "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "700"}],
+            "headline-sm": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "display-hero-mobile": ["38px", {"lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "800"}],
+            "headline-lg-mobile": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+            "headline-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "label-lg": ["15px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+            "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+            "display-hero": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "400"}],
+            "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FAF7F2;
+      color: #1a1c1e;
+      -webkit-font-smoothing: antialiased;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .card-shadow {
+      box-shadow: 0 4px 20px -2px rgba(43, 45, 47, 0.05);
+    }
+    .elevation-level2 {
+      box-shadow: 0 12px 28px -4px rgba(74, 107, 71, 0.08), 0 4px 12px -2px rgba(43, 45, 47, 0.03);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#FAF7F2] min-h-screen flex justify-center selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Mobile Viewport Wrapper (390px max-width container) -->
+<div class="w-full max-w-[420px] bg-[#FAF7F2] flex flex-col min-h-screen relative pb-28">
+<!-- 1. Top Bar / Cabeçalho -->
+<header class="sticky top-0 z-40 bg-[#FAF7F2]/90 backdrop-blur-md px-6 py-4 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[26px]">pets</span>
+<h1 class="text-headline-sm font-headline-sm font-bold text-on-background tracking-tight">Meu Perfil</h1>
+</div>
+<div class="flex items-center gap-2">
+<!-- Notificações -->
+<button aria-label="Notificações" class="relative w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-lowest border border-outline-variant/30 text-on-surface hover:bg-surface-container transition-all active:scale-95 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary ring-2 ring-surface-container-lowest"></span>
+</button>
+<!-- Configurações -->
+<button aria-label="Configurações" class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-lowest border border-outline-variant/30 text-on-surface hover:bg-surface-container transition-all active:scale-95 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="px-5 space-y-5 pt-2">
+<!-- 2. Card Principal do Usuário -->
+<section class="bg-surface-container-lowest rounded-3xl p-5 border border-[#E6DFD5] card-shadow relative overflow-hidden">
+<!-- Subtle warm gradient halo -->
+<div class="absolute -top-16 -right-16 w-36 h-36 bg-primary-fixed/30 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex flex-col items-center text-center relative z-10">
+<!-- Profile Avatar with warm accent ring -->
+<div class="relative mb-3">
+<div class="w-24 h-24 rounded-full p-1 bg-gradient-to-tr from-primary to-primary-fixed">
+<img class="w-full h-full object-cover rounded-full border-2 border-surface-container-lowest shadow-sm" data-alt="A warm and gentle portrait of Mariana Souza Lima, a 30-year-old Brazilian woman smiling softly indoors with soft natural golden hour sunlight. She is sitting in a modern, cozy living room holding a small cup of tea. High-key warm daylight, earthy olive and terracotta interior tones, shallow depth of field, sincere, compassionate and trustworthy atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuW6-_btOvQf1cbWNx9qemQkRI_n26hwJF3ftsgUiyWflIQVrYYhFMzjpp6CArcKLenfdQWGo091dZXnAlmpDqfYX7e3J7RcsWqwnGshJFoBZCth-VXZ_H-05wc2NR9k9mWpd1idAAXjGsF4Ug2L2szGS47PpIvKiWHNe7MkY9s5E_sUdFGt_o6XhLAA2iAIAuoWPhMFTUp2LSmcu-OjxrTWb6XPc52dKMndQ_Sb8e4OJfYtNvi-iT">
+</div>
+<!-- Verification icon tag -->
+<div class="absolute bottom-0 right-1 bg-primary text-surface-container-lowest p-1 rounded-full border-2 border-surface-container-lowest shadow-sm flex items-center justify-center" title="Identidade Verificada">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<!-- User Details -->
+<div class="space-y-1">
+<div class="flex items-center justify-center gap-1.5 flex-wrap">
+<h2 class="text-headline-sm font-headline-sm font-bold text-on-surface">Mariana Souza Lima</h2>
+</div>
+<div class="inline-flex items-center gap-1 bg-[#EBF0EA] px-2.5 py-0.5 rounded-full text-primary font-semibold text-[11px]">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Perfil Verificado</span>
+</div>
+</div>
+<!-- Metadata -->
+<div class="flex items-center justify-center gap-3 mt-3 text-body-sm font-body-sm text-outline">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">location_on</span>
+              Pinheiros, SP
+            </span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+              Desde Fev/2023
+            </span>
+</div>
+<!-- Edit Profile Action Button -->
+<button class="mt-4 inline-flex items-center gap-2 px-5 py-2 rounded-full border border-outline-variant/60 bg-[#FAF7F2] text-on-surface text-label-md font-label-md font-semibold hover:border-primary hover:text-primary transition-all active:scale-95 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+            Editar Perfil
+          </button>
+</div>
+</section>
+<!-- 3. Resumo de Atividades & Impacto (Bento stats) -->
+<section class="grid grid-cols-3 gap-2.5">
+<!-- Processos Ativos -->
+<div class="bg-surface-container-lowest rounded-2xl p-3 border border-[#E6DFD5] card-shadow flex flex-col items-center text-center">
+<div class="w-8 h-8 rounded-full bg-primary-fixed/50 flex items-center justify-center mb-1.5 text-primary">
+<span class="material-symbols-outlined text-[18px]">hourglass_top</span>
+</div>
+<span class="text-headline-sm font-headline-sm font-bold text-primary">1</span>
+<span class="text-[11px] leading-tight font-medium text-on-surface-variant mt-0.5">Adoção Ativa</span>
+</div>
+<!-- Pets Adotados -->
+<div class="bg-surface-container-lowest rounded-2xl p-3 border border-[#E6DFD5] card-shadow flex flex-col items-center text-center">
+<div class="w-8 h-8 rounded-full bg-[#FBECE8] flex items-center justify-center mb-1.5 text-secondary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<span class="text-headline-sm font-headline-sm font-bold text-secondary">2</span>
+<span class="text-[11px] leading-tight font-medium text-on-surface-variant mt-0.5">Pets no Lar</span>
+</div>
+<!-- Avaliação Publicada -->
+<div class="bg-surface-container-lowest rounded-2xl p-3 border border-[#E6DFD5] card-shadow flex flex-col items-center text-center">
+<div class="w-8 h-8 rounded-full bg-[#FFF3DC] flex items-center justify-center mb-1.5 text-tertiary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="text-headline-sm font-headline-sm font-bold text-tertiary">1</span>
+<span class="text-[11px] leading-tight font-medium text-on-surface-variant mt-0.5">História Real</span>
+</div>
+</section>
+<!-- 4. Destaque de Processo Ativo (Card de Alta Relevância) -->
+<section class="bg-surface-container-lowest rounded-3xl p-4 border-2 border-primary/20 card-shadow relative overflow-hidden">
+<!-- Status indicator tag -->
+<div class="flex items-center justify-between mb-3">
+<span class="inline-flex items-center gap-1.5 bg-[#EBF0EA] text-primary px-3 py-1 rounded-full text-label-sm font-label-sm">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+            Processo em Análise
+          </span>
+<span class="text-[11px] font-mono text-outline font-medium tracking-tight">#AUM-2024-8842</span>
+</div>
+<div class="flex gap-3.5 items-center">
+<div class="relative w-16 h-16 rounded-2xl overflow-hidden flex-shrink-0 border border-[#E6DFD5]">
+<img class="w-full h-full object-cover" data-alt="A portrait of a gentle golden caramel rescue puppy named Mel with loving expressive amber eyes lying comfortably on a soft light linen blanket in a modern sunlit home. Soft, warm natural lighting emphasizing warmth and hope, light olive green and cream tones in background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3eogGaTWp0O1WsRMAxatGMxJON0IrShHdXh7_zaI4KKtSMGlKO9Uv4js4qEWlMXahTpuowTIrxDVMIOFJYZ6HKn3U7wYEEVlsx7_9_PDVfai407x1gNFcmkVVg3UwXMZp9i0mbEty3AUjXsMx9a1c_A4UmUbbXP-62kRYX_VMPvlUxFvcmdWgMNm830yhOeftkuD4Ib4qKGT69JFPn2uq4_fP-IP_SGK_8cXnSa8kQj-21EzguQKC">
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="text-label-lg font-label-lg font-bold text-on-surface truncate">Adoção da Mel</h3>
+<p class="text-body-sm font-body-sm text-outline truncate">ONG Patinhas de Luz</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="text-[11px] font-semibold text-primary">Passo 2 de 4:</span>
+<span class="text-[11px] text-on-surface-variant">Análise de questionário</span>
+</div>
+</div>
+</div>
+<!-- Stepper Progress Bar -->
+<div class="mt-3.5 pt-3 border-t border-[#E6DFD5]/60">
+<div class="flex items-center justify-between mb-1.5 text-[11px] font-semibold text-on-surface-variant">
+<span>Progresso da Validação</span>
+<span class="text-primary font-bold">50%</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 overflow-hidden flex">
+<div class="bg-primary h-full rounded-full transition-all duration-500" style="width: 50%"></div>
+</div>
+</div>
+<button class="mt-3.5 w-full bg-primary text-surface-container-lowest rounded-full py-2.5 px-4 text-label-md font-label-md font-semibold flex items-center justify-center gap-2 hover:bg-[#365034] active:scale-[0.98] transition-all">
+<span>Ver Detalhes do Processo</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</section>
+<!-- 5. Meus Animais / Família Multiespécie -->
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">family_restroom</span>
+<h3 class="text-label-lg font-label-lg font-bold text-on-surface">Família Multiespécie</h3>
+</div>
+<span class="text-label-sm font-label-sm text-primary font-semibold">2 protegidos</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<!-- Pipoca (Cão Adotado) -->
+<div class="bg-surface-container-lowest rounded-2xl p-3 border border-[#E6DFD5] card-shadow flex flex-col gap-2">
+<div class="relative w-full h-28 rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of Pipoca, a small cheerful terrier mix dog with scruffy white and cream fur smiling happily towards camera in a modern bright living room with indoor plants. Soft warm daylight with velvety soft shadows, heartwarming and gentle atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3OiuciMjCGdqofjzb2kWtovXk6AEe3VBlu35zEro_7iUEezVYq5QykijDtiSKVxxrwP48P5Kh355ft3LKbZmugfQHrURx2KZCJVapXkWL_r-rsZZMxzT0ygxSj-4MCuuup4AQMPPuwyz_4qMicqDGS9w5jhh5rTWj1g6Hfgspcu40OUxbwxTZxHcS_0faeg1dEXdqVZc9-x0wPc93tnBuxP9C4kmukpIQDllr8rX0JnbjmwtsCWBX">
+<span class="absolute top-2 left-2 bg-[#EBF0EA] text-[#365034] text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">
+                Adotado
+              </span>
+</div>
+<div>
+<div class="flex items-center justify-between">
+<h4 class="text-label-md font-label-md font-bold text-on-surface">Pipoca</h4>
+<span class="material-symbols-outlined text-outline text-[16px]">male</span>
+</div>
+<p class="text-[12px] text-outline">Vira-lata • 3 anos</p>
+<div class="mt-2 flex items-center gap-1 text-[11px] text-primary font-medium">
+<span class="material-symbols-outlined text-[13px]">volunteer_activism</span>
+<span>Com Mariana desde 2023</span>
+</div>
+</div>
+</div>
+<!-- Paçoca (Gato Adotado) -->
+<div class="bg-surface-container-lowest rounded-2xl p-3 border border-[#E6DFD5] card-shadow flex flex-col gap-2">
+<div class="relative w-full h-28 rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of Paçoca, an affectionate ginger tabby domestic cat resting peacefully on a comfortable warm beige knit blanket in a sunlit apartment. High-key soft ambient light, gentle earthy colors, calm domestic bliss." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXCd7imx7L8eCbiRzn_5IjbMenGKIvpr70EmDzSCtIitjOCiFbi1UHhjV7tS0IgvrFi59mQ12vz-xk_SjWEXmMGFRSHMy-KSOSKMr6B7agR2qp9j2po-WeXv9D1lkiPFmhjksuE4nIEYTdfosphkmdT4vZaSIq6kmjWSLQfICcV9HVuzVlE6pzWgdMhvnQeyoHc-6FxttSPeW5FlWtA5jsuBSByTVTwkABkec_CZSFx0j3wqOFVAd1">
+<span class="absolute top-2 left-2 bg-[#EBF0EA] text-[#365034] text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">
+                Adotado
+              </span>
+</div>
+<div>
+<div class="flex items-center justify-between">
+<h4 class="text-label-md font-label-md font-bold text-on-surface">Paçoca</h4>
+<span class="material-symbols-outlined text-outline text-[16px]">female</span>
+</div>
+<p class="text-[12px] text-outline">Gato Comum • 2 anos</p>
+<div class="mt-2 flex items-center gap-1 text-[11px] text-primary font-medium">
+<span class="material-symbols-outlined text-[13px]">volunteer_activism</span>
+<span>Com Mariana desde 2023</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Atalhos & Preferências da Conta -->
+<section class="space-y-3">
+<h3 class="text-label-lg font-label-lg font-bold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-outline text-[20px]">manage_accounts</span>
+          Preferências &amp; Gestão
+        </h3>
+<div class="bg-surface-container-lowest rounded-3xl border border-[#E6DFD5] overflow-hidden card-shadow divide-y divide-[#E6DFD5]/50">
+<!-- Questionário Pré-preenchido -->
+<a class="flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary-fixed/40 text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[19px]">description</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-label-md font-label-md text-on-surface font-semibold group-hover:text-primary transition-colors">Questionário de Adoção</span>
+<span class="bg-[#EBF0EA] text-primary text-[10px] px-2 py-0.2 rounded-full font-bold">100% OK</span>
+</div>
+<p class="text-[12px] text-outline">Moradia, rotina e dinâmica familiar</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px] group-hover:translate-x-0.5 group-hover:text-primary transition-all">chevron_right</span>
+</a>
+<!-- Pets Favoritos -->
+<a class="flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-[#FBECE8] text-secondary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[19px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<div>
+<span class="text-label-md font-label-md text-on-surface font-semibold group-hover:text-primary transition-colors">Pets Favoritos &amp; Salvos</span>
+<p class="text-[12px] text-outline">7 pets aguardando sua visita</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px] group-hover:translate-x-0.5 group-hover:text-primary transition-all">chevron_right</span>
+</a>
+<!-- ONGs que Apoio -->
+<a class="flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-[#FFF3DC] text-tertiary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[19px]">domain</span>
+</div>
+<div>
+<span class="text-label-md font-label-md text-on-surface font-semibold group-hover:text-primary transition-colors">ONGs que Apoio</span>
+<p class="text-[12px] text-outline">3 abrigos parceiros na sua região</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px] group-hover:translate-x-0.5 group-hover:text-primary transition-all">chevron_right</span>
+</a>
+<!-- Configurações e Notificações -->
+<a class="flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[19px]">tune</span>
+</div>
+<div>
+<span class="text-label-md font-label-md text-on-surface font-semibold group-hover:text-primary transition-colors">Privacidade &amp; Notificações</span>
+<p class="text-[12px] text-outline">Alertas de novos pets e status</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px] group-hover:translate-x-0.5 group-hover:text-primary transition-all">chevron_right</span>
+</a>
+<!-- Central de Ajuda -->
+<a class="flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[19px]">help_center</span>
+</div>
+<div>
+<span class="text-label-md font-label-md text-on-surface font-semibold group-hover:text-primary transition-colors">Central de Ajuda &amp; Guia</span>
+<p class="text-[12px] text-outline">Dúvidas sobre o processo e adaptação</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px] group-hover:translate-x-0.5 group-hover:text-primary transition-all">chevron_right</span>
+</a>
+</div>
+<!-- Botão Sair da Conta -->
+<div class="pt-2 text-center">
+<button class="inline-flex items-center gap-1.5 text-secondary hover:text-on-secondary-fixed-variant text-label-sm font-label-sm py-2 px-4 rounded-full transition-colors">
+<span class="material-symbols-outlined text-[16px]">logout</span>
+<span>Sair da conta</span>
+</button>
+</div>
+</section>
+</main>
+<!-- 7. Barra de Navegação Inferior Móvel (BottomNavBar padronizada do Aumigo) -->
+<!-- Destination count: 5 | Perfil é o item ATIVO em pílula -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 bg-surface-container-lowest/95 backdrop-blur-md shadow-lg border-t border-outline-variant/30 max-w-[420px] mx-auto left-0 right-0">
+<!-- 1. Início -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface px-3 py-1.5 transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">home</span>
+<span class="text-[11px] font-medium mt-0.5">Início</span>
+</a>
+<!-- 2. Avaliações -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface px-3 py-1.5 transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">star</span>
+<span class="text-[11px] font-medium mt-0.5">Avaliações</span>
+</a>
+<!-- 3. Adotar -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface px-3 py-1.5 transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">pets</span>
+<span class="text-[11px] font-medium mt-0.5">Adotar</span>
+</a>
+<!-- 4. Processos -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface px-3 py-1.5 transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">assignment</span>
+<span class="text-[11px] font-medium mt-0.5">Processos</span>
+</a>
+<!-- 5. Perfil (ATIVO - Estilizado estritamente conforme style_active_navigation) -->
+<a class="flex flex-col items-center justify-center bg-primary-fixed text-on-primary-fixed-variant rounded-full px-4 py-1.5 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="text-label-sm font-label-sm font-bold text-primary">Perfil</span>
+</a>
+</nav>
+</div>
+</body></html>

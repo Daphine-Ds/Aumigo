@@ -1,0 +1,533 @@
+<!DOCTYPE html><html lang="pt-BR" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Aumigo - Como Funciona a Adoção Responsável</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Plus Jakarta Sans Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS with Forms and Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed": "#c7edbf",
+            "on-primary-container": "#c4eabd",
+            "on-tertiary": "#ffffff",
+            "on-secondary-fixed-variant": "#7c2e19",
+            "secondary-fixed-dim": "#ffb4a1",
+            "on-primary-fixed": "#022106",
+            "on-tertiary-fixed": "#2f1400",
+            "on-surface-variant": "#424840",
+            "primary-fixed-dim": "#abd0a5",
+            "surface-container": "#edeef0",
+            "surface-container-high": "#e8e8ea",
+            "background": "#f9f9fb",
+            "surface-container-highest": "#e2e2e5",
+            "error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed-variant": "#6f3800",
+            "on-error": "#ffffff",
+            "on-primary": "#ffffff",
+            "on-secondary-container": "#742814",
+            "error-container": "#ffdad6",
+            "tertiary-fixed": "#ffdcc4",
+            "on-primary-fixed-variant": "#2e4e2d",
+            "surface-tint": "#466643",
+            "outline": "#73796f",
+            "primary-container": "#4a6b47",
+            "surface-container-low": "#f3f3f6",
+            "tertiary-container": "#935318",
+            "on-background": "#1a1c1e",
+            "primary": "#335331",
+            "secondary-container": "#fc9174",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb780",
+            "surface-variant": "#e2e2e5",
+            "on-surface": "#1a1c1e",
+            "inverse-surface": "#2f3133",
+            "secondary-fixed": "#ffdbd2",
+            "surface-bright": "#f9f9fb",
+            "surface-dim": "#d9dadc",
+            "on-tertiary-container": "#ffd9be",
+            "inverse-on-surface": "#f0f0f3",
+            "surface": "#f9f9fb",
+            "on-secondary-fixed": "#3c0800",
+            "on-secondary": "#ffffff",
+            "tertiary": "#763c00",
+            "inverse-primary": "#abd0a5",
+            "outline-variant": "#c2c8bd",
+            "secondary": "#9a442d"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin-md": "2.5rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-xl": "2.5rem",
+            "gutter-sm": "1rem",
+            "space-lg": "1.5rem",
+            "margin-lg": "4rem",
+            "space-2xl": "4rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "gutter-lg": "2rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "display-hero": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "display-hero-mobile": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "display-hero": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "body-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "display-hero-mobile": ["38px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "800" }],
+            "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "400" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .material-symbols-outlined.fill {
+      font-variation-settings: 'FILL' 1;
+    }
+    /* Hide scrollbar for smooth carousel */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen">
+<!-- TOP APP BAR (from Shared Components) -->
+<header class="bg-surface-container-lowest/90 dark:bg-surface-container/90 backdrop-blur-md docked full-width top-0 sticky z-40 shadow-sm border-b border-outline-variant/30 dark:border-outline-variant/10">
+<div class="flex justify-between items-center w-full px-6 py-3 max-w-7xl mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary" data-icon="pets">pets</span>
+<span class="text-headline-sm font-headline-sm font-bold text-primary dark:text-inverse-primary">Aumigo</span>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Informações de ajuda" class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container transition-colors active:scale-95 duration-150 text-on-surface-variant" type="button">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<button aria-label="Favoritos" class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container transition-colors active:scale-95 duration-150 text-secondary" type="button">
+<span class="material-symbols-outlined fill" data-icon="favorite">favorite</span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-md mx-auto px-4 pt-4 flex flex-col gap-6">
+<!-- HERO SECTION WITH COMPACT PET CARD -->
+<section class="flex flex-col gap-3">
+<!-- Breadcrumb indicator -->
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="text-label-sm font-label-sm bg-primary-fixed text-on-primary-fixed-variant px-2.5 py-1 rounded-full uppercase tracking-wider font-bold">Guia Prático</span>
+<span class="text-body-sm font-body-sm text-outline">• Jornada de Adoção</span>
+</div>
+<h1 class="text-headline-lg-mobile font-headline-lg-mobile text-on-surface tracking-tight">
+        Como funciona a adoção responsável
+      </h1>
+<p class="text-body-md font-body-md text-on-surface-variant">
+        Adotar é um ato de respeito e compromisso mútuo. Conectamos corações preparados a cães e gatos que aguardam um lar definitivo com apoio em cada etapa.
+      </p>
+<!-- Warm Image Card inspired by reference image -->
+<div class="relative w-full rounded-3xl overflow-hidden shadow-sm border border-outline-variant/40 bg-surface-container-lowest">
+<img alt="Golden retriever e gatinho dormindo juntos" class="w-full h-56 object-cover object-center transform hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMr6iS978ka-fDEppsPUmUj5-oPqfo0qh5psb0HRDQp3V4f-8ZXj1Lx46XS91Jgo6yfSRJCZN2sMP0JKbQFZL8dp1BTonOLVDQ8ApjmRMnGr9wYcCVPBq8_S3OvktPpaXhNtdlYZbv_Ozro-uZGvC54Tz1s7v9j0nNHNNqB7f0qTxch5Aeg6KCYRXN1xMdNw7zVWVmOrqAj1Kc4jJvtR5-IL6JONMoMUQRMm6oWto">
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/70 via-transparent to-transparent"></div>
+<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-surface-container-lowest">
+<div class="flex items-center gap-1.5 bg-surface-container-lowest/80 backdrop-blur-md px-3 py-1 rounded-full text-on-surface">
+<span class="material-symbols-outlined fill text-secondary text-sm" data-icon="verified">verified</span>
+<span class="text-label-sm font-label-sm text-on-surface">100% Vacinados &amp; Avaliados</span>
+</div>
+<span class="text-label-sm font-label-sm bg-primary-container text-on-primary px-3 py-1 rounded-full">Passo a Passo</span>
+</div>
+</div>
+</section>
+<!-- PROGRESS STEPS SELECTOR & CARDS -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">4 passos para o novo amigo</h2>
+<p class="text-body-sm font-body-sm text-outline">Processo ético, acolhedor e transparente</p>
+</div>
+<span class="text-label-md font-label-md text-primary font-bold bg-primary-fixed/60 px-2.5 py-1 rounded-full">100% Online</span>
+</div>
+<!-- Step Navigation Indicator Pills -->
+<div class="grid grid-cols-4 gap-1.5 p-1 bg-surface-container-low rounded-2xl border border-outline-variant/30">
+<button class="flex flex-col items-center py-2 px-1 rounded-xl transition-all duration-200 bg-primary-container text-on-primary shadow-sm" id="tab-btn-1" onclick="switchStep(1)">
+<span class="text-label-sm font-label-sm font-bold">01</span>
+<span class="text-[10px] truncate max-w-full">Busca</span>
+</button>
+<button class="flex flex-col items-center py-2 px-1 rounded-xl transition-all duration-200 text-on-surface-variant hover:bg-surface-container-high/60" id="tab-btn-2" onclick="switchStep(2)">
+<span class="text-label-sm font-label-sm font-bold">02</span>
+<span class="text-[10px] truncate max-w-full">Histórico</span>
+</button>
+<button class="flex flex-col items-center py-2 px-1 rounded-xl transition-all duration-200 text-on-surface-variant hover:bg-surface-container-high/60" id="tab-btn-3" onclick="switchStep(3)">
+<span class="text-label-sm font-label-sm font-bold">03</span>
+<span class="text-[10px] truncate max-w-full">Proposta</span>
+</button>
+<button class="flex flex-col items-center py-2 px-1 rounded-xl transition-all duration-200 text-on-surface-variant hover:bg-surface-container-high/60" id="tab-btn-4" onclick="switchStep(4)">
+<span class="text-label-sm font-label-sm font-bold">04</span>
+<span class="text-[10px] truncate max-w-full">Encontro</span>
+</button>
+</div>
+<!-- DYNAMIC CONTENT CARD CONTAINER -->
+<div class="bg-surface-container-lowest rounded-3xl p-5 border border-outline-variant/40 shadow-sm relative transition-all duration-300" id="step-card-display">
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-primary-fixed/80 flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-2xl" data-icon="search">search</span>
+            </div>
+            <div>
+              <span class="text-label-sm font-label-sm bg-primary-fixed text-on-primary-fixed-variant px-2.5 py-0.5 rounded-full font-bold inline-block mb-0.5">
+                Passo 01 • Filtros Personalizados
+              </span>
+              <h3 class="text-headline-sm font-headline-sm text-on-surface">Encontre seu companheiro</h3>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-body-md font-body-md text-on-surface-variant mb-4">
+          Busca inteligente com filtros de temperamento, porte, compatibilidade com outros pets e espaço ideal para o perfil da sua família.
+        </p>
+
+        <div class="space-y-2 mb-4">
+          
+            <div class="flex items-center gap-2 text-on-surface">
+              <span class="material-symbols-outlined text-primary text-sm" data-icon="filter_list">filter_list</span>
+              <span class="text-body-sm font-body-sm font-medium">Filtros por nível de energia e socialização</span>
+            </div>
+          
+            <div class="flex items-center gap-2 text-on-surface">
+              <span class="material-symbols-outlined text-primary text-sm" data-icon="location_on">location_on</span>
+              <span class="text-body-sm font-body-sm font-medium">Localização por proximidade do seu bairro</span>
+            </div>
+          
+        </div>
+
+        <div class="p-3 bg-surface-container-low rounded-2xl flex items-center gap-2 border border-outline-variant/30">
+          <span class="material-symbols-outlined text-tertiary text-sm" data-icon="lightbulb">lightbulb</span>
+          <p class="text-label-md font-label-md text-on-surface-variant italic font-normal">Dica: Dê uma chance para animais adultos e de pelagem mista, eles são pura lealdade.</p>
+        </div>
+      </div>
+</section>
+<!-- READINESS CHECKLIST SECTION (EXPANSIBLE) -->
+<section class="bg-gradient-to-t from-surface-container-low to-surface-container-lowest rounded-3xl p-5 border border-primary-fixed-dim/60 shadow-sm flex flex-col gap-4 relative overflow-hidden mb-4">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-2xl bg-primary-fixed text-primary flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-2xl fill" data-icon="checklist_rtl">checklist_rtl</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="text-label-sm font-label-sm bg-secondary-fixed text-on-secondary-fixed-variant px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider">Autoavaliação Rápida</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Você está pronto para adotar?</h3>
+</div>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">
+    Descubra se o seu lar, rotina e orçamento estão prontos para receber um novo amigo com nosso checklist interativo de prontidão.
+  </p>
+<a class="w-full bg-primary hover:bg-primary-container text-on-primary rounded-2xl py-3.5 px-5 flex items-center justify-between shadow-sm active:scale-98 transition-all duration-200 group cursor-pointer" href="#">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined fill text-primary-fixed" data-icon="favorite">favorite</span>
+<span class="text-label-lg font-label-lg font-bold">Fazer teste: Você está pronto para adotar?</span>
+</div>
+<span class="material-symbols-outlined transition-transform duration-200 group-hover:scale-105" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</section>
+<!-- FAQ SECTION (EXPANSIBLE ACCORDION) -->
+<!-- TRUST BADGE RIBBON -->
+<div class="bg-primary-fixed/30 border border-primary-fixed-dim/60 rounded-3xl p-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary shrink-0">
+<span class="material-symbols-outlined" data-icon="volunteer_activism">volunteer_activism</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-primary-fixed font-bold">Parceria com mais de 80 ONGs auditadas</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Todos os animais recebem protocolo vacinal em dia e acompanhamento comportamental sério.</p>
+</div>
+</div><div class="flex flex-col gap-6">
+<!-- Passo 02 -->
+<div class="w-full"><button class="w-full bg-secondary hover:brightness-105 text-on-secondary rounded-full py-4 px-6 flex items-center justify-center gap-3 shadow-lg active:scale-98 transition-all duration-200 cursor-pointer" type="button"><span class="material-symbols-outlined" data-icon="pets">pets</span><span class="text-label-lg font-label-lg font-bold">Começar jornada / Ver pets disponíveis</span><span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span></button></div><div class="bg-surface-container-lowest rounded-3xl p-5 border border-outline-variant/40 shadow-sm relative transition-all duration-300">
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-2xl bg-primary-fixed/80 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl" data-icon="health_and_safety">health_and_safety</span>
+</div>
+<div>
+<span class="text-label-sm font-label-sm bg-primary-fixed text-on-primary-fixed-variant px-2.5 py-0.5 rounded-full font-bold inline-block mb-0.5">
+            Passo 02 • Conexão &amp; Histórico
+          </span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Conheça a história e perfil</h3>
+</div>
+</div>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant mb-4">
+      Acesse o prontuário completo do pet: histórico de resgate, vacinas, temperamento com crianças e outros animais.
+    </p>
+<div class="space-y-2 mb-4">
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="medical_services">medical_services</span>
+<span class="text-body-sm font-body-sm font-medium">Histórico médico e vacinação completa</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="video_library">video_library</span>
+<span class="text-body-sm font-body-sm font-medium">Vídeos e fotos da rotina no abrigo/lar temporário</span>
+</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-2xl flex items-center gap-2 border border-outline-variant/30">
+<span class="material-symbols-outlined text-tertiary text-sm" data-icon="lightbulb">lightbulb</span>
+<p class="text-label-md font-label-md text-on-surface-variant italic font-normal">Dica: Converse com o protetor para tirar dúvidas específicas sobre a convivência.</p>
+</div>
+</div>
+<!-- Passo 03 -->
+<div class="bg-surface-container-lowest rounded-3xl p-5 border border-outline-variant/40 shadow-sm relative transition-all duration-300">
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-2xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant">
+<span class="material-symbols-outlined text-2xl" data-icon="description">description</span>
+</div>
+<div>
+<span class="text-label-sm font-label-sm bg-secondary-fixed text-on-secondary-fixed-variant px-2.5 py-0.5 rounded-full font-bold inline-block mb-0.5">
+            Passo 03 • Entrevista &amp; Preparação
+          </span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Envie sua proposta de adoção</h3>
+</div>
+</div>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant mb-4">
+      Preencha o formulário online com detalhes sobre sua rotina, espaço e compromisso para garantir um match seguro e feliz.
+    </p>
+<div class="space-y-2 mb-4">
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="check_circle">check_circle</span>
+<span class="text-body-sm font-body-sm font-medium">Formulário simples e 100% digital</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="handshake">handshake</span>
+<span class="text-body-sm font-body-sm font-medium">Avaliação acolhedora com a ONG parceira</span>
+</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-2xl flex items-center gap-2 border border-outline-variant/30">
+<span class="material-symbols-outlined text-tertiary text-sm" data-icon="lightbulb">lightbulb</span>
+<p class="text-label-md font-label-md text-on-surface-variant italic font-normal">Dica: Não se preocupe: a entrevista serve para orientar e alinhar a rotina perfeita.</p>
+</div>
+</div>
+<!-- Passo 04 -->
+<div class="bg-surface-container-lowest rounded-3xl p-5 border border-outline-variant/40 shadow-sm relative transition-all duration-300">
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-2xl bg-primary-fixed/80 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl fill" data-icon="favorite">favorite</span>
+</div>
+<div>
+<span class="text-label-sm font-label-sm bg-primary-fixed text-on-primary-fixed-variant px-2.5 py-0.5 rounded-full font-bold inline-block mb-0.5">
+            Passo 04 • Encontro &amp; Finalização
+          </span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">O grande encontro e novo lar</h3>
+</div>
+</div>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant mb-4">
+      Conheça seu novo amigo pessoalmente, assine o termo de responsabilidade e receba nosso suporte contínuo de pós-adoção.
+    </p>
+<div class="space-y-2 mb-4">
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="pets">pets</span>
+<span class="text-body-sm font-body-sm font-medium">Visita presencial para aproximação segura</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="assignment_turned_in">assignment_turned_in</span>
+<span class="text-body-sm font-body-sm font-medium">Assinatura do termo de adoção responsável e kit boas-vindas</span>
+</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-2xl flex items-center gap-2 border border-outline-variant/30">
+<span class="material-symbols-outlined text-tertiary text-sm" data-icon="celebration">celebration</span>
+<p class="text-label-md font-label-md text-on-surface-variant italic font-normal">Dica: Parabéns! Uma nova vida cheia de amor, lambidas e carinho começa aqui.</p>
+</div>
+</div>
+<!-- Botão de Chamada Principal Reforçado -->
+</div>
+</main>
+<!-- BOTTOM FLOATING ACTION CTA (STICKY TO SCREEN) -->
+<!-- BOTTOM NAV BAR (from Shared Components JSON) -->
+<nav class="bg-surface-container-lowest/95 dark:bg-surface-container/95 backdrop-blur-md border-t border-outline-variant/30 dark:border-outline-variant/10 shadow-lg bottom-0 left-0 right-0 w-full z-50 flex justify-around items-center px-4 py-2 sticky"><a class="flex flex-col items-center justify-center bg-primary-fixed dark:bg-primary-container text-on-primary-fixed-variant dark:text-on-primary-container rounded-full px-4 py-1.5 transition-all duration-200 active:scale-95" href="#"><span class="material-symbols-outlined fill" data-icon="home">home</span><span class="text-label-sm font-label-sm font-bold">Início</span></a><a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:text-on-surface dark:hover:text-inverse-on-surface px-4 py-1.5 transition-colors active:scale-95" href="#"><span class="material-symbols-outlined" data-icon="star">star</span><span class="text-label-sm font-label-sm">Avaliações</span></a><a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:text-on-surface dark:hover:text-inverse-on-surface px-4 py-1.5 transition-colors active:scale-95" href="#"><span class="material-symbols-outlined" data-icon="pets">pets</span><span class="text-label-sm font-label-sm">Adotar</span></a><a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:text-on-surface dark:hover:text-inverse-on-surface px-4 py-1.5 transition-colors active:scale-95" href="#"><span class="material-symbols-outlined" data-icon="assignment">assignment</span><span class="text-label-sm font-label-sm">Processos</span></a><a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:text-on-surface dark:hover:text-inverse-on-surface px-4 py-1.5 transition-colors active:scale-95" href="#"><span class="material-symbols-outlined" data-icon="person">person</span><span class="text-label-sm font-label-sm">Perfil</span></a></nav>
+<!-- JAVASCRIPT FOR INTERACTIVE APP DYNAMICS -->
+<script>
+    const stepsData = {
+      1: {
+        number: "01",
+        title: "Encontre seu companheiro",
+        badge: "Filtros Personalizados",
+        badgeColor: "bg-primary-fixed text-on-primary-fixed-variant",
+        icon: "search",
+        description: "Busca inteligente com filtros de temperamento, porte, compatibilidade com outros pets e espaço ideal para o perfil da sua família.",
+        highlights: [
+          { icon: "filter_list", text: "Filtros por nível de energia e socialização" },
+          { icon: "location_on", text: "Localização por proximidade do seu bairro" }
+        ],
+        tip: "Dica: Dê uma chance para animais adultos e de pelagem mista, eles são pura lealdade."
+      },
+      2: {
+        number: "02",
+        title: "Conheça a história e saúde",
+        badge: "Transparência Total",
+        badgeColor: "bg-primary-fixed text-on-primary-fixed-variant",
+        icon: "health_and_safety",
+        description: "Acesso integral aos laudos veterinários, carteira digital de vacinação, histórico de castração e relato detalhado do cuidador ou ONG.",
+        highlights: [
+          { icon: "medical_services", text: "Castração, vermífugo e vacinas comprovadas" },
+          { icon: "psychology", text: "Relatório de temperamento pelo lar temporário" }
+        ],
+        tip: "Dica: Você pode tirar dúvidas diretamente com o protetor responsável."
+      },
+      3: {
+        number: "03",
+        title: "Envie sua proposta",
+        badge: "Sem Burocracia Excessiva",
+        badgeColor: "bg-tertiary-fixed text-on-tertiary-fixed-variant",
+        icon: "description",
+        description: "Preencha um formulário rápido e respeitoso contando sobre seu lar, sua rotina de passeios e os membros humanos e animais da casa.",
+        highlights: [
+          { icon: "bolt", text: "Formulário rápido em menos de 5 minutos" },
+          { icon: "lock", text: "Dados protegidos sob sigilo com a ONG" }
+        ],
+        tip: "Dica: Fotos do cantinho e das janelas com tela agilizam a aprovação."
+      },
+      4: {
+        number: "04",
+        title: "Entrevista e encontro",
+        badge: "O Começo da Amizade",
+        badgeColor: "bg-secondary-fixed text-on-secondary-fixed-variant",
+        icon: "handshake",
+        description: "Bate-papo afetuoso com a ONG parceira e agendamento da visita para oficializar a nova história e levar o novo membro para casa.",
+        highlights: [
+          { icon: "calendar_today", text: "Visita presencial agendada com calma" },
+          { icon: "support_agent", text: "Suporte pós-adoção pelos primeiros meses" }
+        ],
+        tip: "Dica: Leve uma guia ou caixa de transporte adequada no dia do encontro!"
+      }
+    };
+
+    function renderStep(stepIndex) {
+      const step = stepsData[stepIndex];
+      const container = document.getElementById('step-card-display');
+      
+      container.innerHTML = `
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-primary-fixed/80 flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-2xl" data-icon="${step.icon}">${step.icon}</span>
+            </div>
+            <div>
+              <span class="text-label-sm font-label-sm ${step.badgeColor} px-2.5 py-0.5 rounded-full font-bold inline-block mb-0.5">
+                Passo ${step.number} • ${step.badge}
+              </span>
+              <h3 class="text-headline-sm font-headline-sm text-on-surface">${step.title}</h3>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-body-md font-body-md text-on-surface-variant mb-4">
+          ${step.description}
+        </p>
+
+        <div class="space-y-2 mb-4">
+          ${step.highlights.map(h => `
+            <div class="flex items-center gap-2 text-on-surface">
+              <span class="material-symbols-outlined text-primary text-sm" data-icon="${h.icon}">${h.icon}</span>
+              <span class="text-body-sm font-body-sm font-medium">${h.text}</span>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="p-3 bg-surface-container-low rounded-2xl flex items-center gap-2 border border-outline-variant/30">
+          <span class="material-symbols-outlined text-tertiary text-sm" data-icon="lightbulb">lightbulb</span>
+          <p class="text-label-md font-label-md text-on-surface-variant italic font-normal">${step.tip}</p>
+        </div>
+      `;
+    }
+
+    function switchStep(index) {
+      // Update Tab Buttons
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById(`tab-btn-${i}`);
+        if (i === index) {
+          btn.className = "flex flex-col items-center py-2 px-1 rounded-xl transition-all duration-200 bg-primary-container text-on-primary shadow-sm";
+        } else {
+          btn.className = "flex flex-col items-center py-2 px-1 rounded-xl transition-all duration-200 text-on-surface-variant hover:bg-surface-container-high/60";
+        }
+      }
+      renderStep(index);
+    }
+
+    function toggleSection(contentId, iconId) {
+      const content = document.getElementById(contentId);
+      const icon = document.getElementById(iconId);
+      if (content.classList.contains('hidden')) {
+        content.classList.remove('hidden');
+        icon.classList.add('rotate-180');
+      } else {
+        content.classList.add('hidden');
+        icon.classList.remove('rotate-180');
+      }
+    }
+
+    function toggleFaq(ansId, iconId) {
+      const answer = document.getElementById(ansId);
+      const icon = document.getElementById(iconId);
+      if (answer.classList.contains('hidden')) {
+        answer.classList.remove('hidden');
+        icon.classList.add('rotate-180');
+      } else {
+        answer.classList.add('hidden');
+        icon.classList.remove('rotate-180');
+      }
+    }
+
+    // Initialize first step
+    document.addEventListener("DOMContentLoaded", () => {
+      renderStep(1);
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,103 @@
+/**
+ * Security Rules Verification Suite Specification for Aumigo (Dirty Dozen Adversarial Payloads)
+ * Maps each attack vector in security_spec.md to its expected PERMISSION_DENIED guard in firestore.rules.
+ */
+
+export const DIRTY_DOZEN_SECURITY_CASES = [
+  {
+    id: 1,
+    name: 'Identity Spoofing on Profile Create',
+    path: 'users/victim_uid',
+    operation: 'create',
+    expected: 'PERMISSION_DENIED',
+    enforcedBy: 'isOwner(userId) && data.uid == userId',
+  },
+  {
+    id: 2,
+    name: 'Shadow / Ghost Field Injection (Privilege Escalation)',
+    path: 'users/attacker_uid',
+    operation: 'create',
+    expected: 'PERMISSION_DENIED',
+    enforcedBy: 'isValidUserProfile -> data.keys().hasOnly(...)',
+  },
+  {
+    id: 3,
+    name: 'Unverified Email Spoofing',
+    path: 'proposals/prop-1',
+    operation: 'create',
+    expected: 'PERMISSION_DENIED',
+    enforcedBy: 'isVerifiedSignedIn() -> request.auth.token.email_verified == true',
+  },
+  {
+    id: 4,
+    name: 'Cross-User PII Read',
+    path: 'users/victim_uid',
+    operation: 'get',
+    expected: 'PERMISSION_DENIED',
+    enforcedBy: 'isOwner(userId) || isAdmin()',
+  },
+  {
+    id: 5,
+    name: 'Blanket List Query Scraping',
+    path: 'proposals',
+    operation: 'list',
+    expected: 'PERMISSION_DENIED',
+    enforcedBy: 'existing().userId == request.auth.uid || isBootstrappedAdmin()',
+  },
+  {
+    id: 6,
+    name: 'ID Poisoning Attack',
+    path: 'proposals/invalid..slash..id',
+    operation: 'create',
+    expected: 'PERMISSION_DENIED',
+    enforcedBy: 'isValidId(proposalId)',
+  },
+  {
+    id: 7,
+    name: 'Denial-of-Wallet String Bloat',
+    path: 'reviews/rev-1',
+    operation: 'create',
+    expected: 'PERMISSION_DENIED',
+    enforcedBy: 'data.quote.size() <= 800',
+  },
+  {
+    id: 8,
+    name: 'Unbounded Array Flood',
+    path: 'users/uid',
+    operation: 'update',
+    expected: 'PERMISSION_DENIED',
+    enforcedBy: 'data.favoritePetIds.size() <= 50',
+  },
+  {
+    id: 9,
+    name: 'Proposal Self-Approval / State Shortcutting',
+    path: 'proposals/prop-1',
+    operation: 'update',
+    expected: 'PERMISSION_DENIED',
+    enforcedBy: 'incoming().statusLabel == "Cancelada" && affectedKeys().hasOnly(...)',
+  },
+  {
+    id: 10,
+    name: 'Terminal State Tampering',
+    path: 'proposals/prop-1',
+    operation: 'update',
+    expected: 'PERMISSION_DENIED',
+    enforcedBy: '!(existing().statusLabel in ["Aprovada", "Cancelada"])',
+  },
+  {
+    id: 11,
+    name: 'Desync Helpful Counter Tampering',
+    path: 'reviews/rev-1',
+    operation: 'update',
+    expected: 'PERMISSION_DENIED',
+    enforcedBy: 'existsAfter(/reviews/$(reviewId)/helpful/$(request.auth.uid))',
+  },
+  {
+    id: 12,
+    name: 'Client Timestamp Forgery',
+    path: 'proposals/prop-1',
+    operation: 'create',
+    expected: 'PERMISSION_DENIED',
+    enforcedBy: 'incoming().createdAt == request.time && incoming().updatedAt == request.time',
+  },
+] as const;

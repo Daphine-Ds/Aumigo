@@ -1,0 +1,521 @@
+<!DOCTYPE html><html class="light" lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>Aumigo - Avaliações &amp; Histórias de Sucesso</title>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#e2e2e5",
+            "surface-tint": "#466643",
+            "surface-container-high": "#e8e8ea",
+            "inverse-surface": "#2f3133",
+            "on-primary-fixed": "#022106",
+            "error-container": "#ffdad6",
+            "on-background": "#1a1c1e",
+            "on-error-container": "#93000a",
+            "primary": "#335331",
+            "on-tertiary-container": "#ffd9be",
+            "surface-bright": "#f9f9fb",
+            "on-surface-variant": "#424840",
+            "background": "#f9f9fb",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed": "#ffdcc4",
+            "on-primary": "#ffffff",
+            "surface-variant": "#e2e2e5",
+            "primary-container": "#4a6b47",
+            "inverse-primary": "#abd0a5",
+            "outline": "#73796f",
+            "on-secondary-fixed": "#3c0800",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#2e4e2d",
+            "secondary-fixed": "#ffdbd2",
+            "on-tertiary-fixed": "#2f1400",
+            "secondary-fixed-dim": "#ffb4a1",
+            "tertiary-fixed-dim": "#ffb780",
+            "tertiary-container": "#935318",
+            "on-error": "#ffffff",
+            "outline-variant": "#c2c8bd",
+            "on-tertiary-fixed-variant": "#6f3800",
+            "surface-dim": "#d9dadc",
+            "inverse-on-surface": "#f0f0f3",
+            "surface-container-low": "#f3f3f6",
+            "secondary-container": "#fc9174",
+            "on-secondary": "#ffffff",
+            "on-primary-container": "#c4eabd",
+            "primary-fixed": "#c7edbf",
+            "on-secondary-container": "#742814",
+            "surface-container-lowest": "#ffffff",
+            "tertiary": "#763c00",
+            "surface-container": "#edeef0",
+            "secondary": "#9a442d",
+            "surface": "#f9f9fb",
+            "on-secondary-fixed-variant": "#7c2e19",
+            "on-surface": "#1a1c1e",
+            "primary-fixed-dim": "#abd0a5"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter-lg": "2rem",
+            "space-xl": "2.5rem",
+            "margin": "1.5rem",
+            "space-md": "1rem",
+            "margin-md": "2.5rem",
+            "gutter": "1.5rem",
+            "gutter-sm": "1rem",
+            "space-2xl": "4rem",
+            "margin-lg": "4rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "label-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "display-hero-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "display-hero": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+            "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+            "display-hero-mobile": ["38px", {"lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "800"}],
+            "headline-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-lg-mobile": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+            "label-lg": ["15px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+            "display-hero": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+            "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+            "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "700"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+            "headline-sm": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 22px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Hide scrollbar for clean chip rail */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased min-h-screen pb-28 selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Mobile Container Shell -->
+<div class="w-full max-w-md mx-auto min-h-screen bg-background relative flex flex-col">
+<!-- 1. Top Bar / Cabeçalho -->
+<header class="sticky top-0 z-40 bg-surface-container-lowest/90 backdrop-blur-md px-5 pt-3 pb-3 border-b border-outline-variant/20 shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="pets" data-weight="fill" style="font-variation-settings: 'FILL' 1;">pets</span>
+<span class="text-headline-sm font-headline-sm font-bold text-primary tracking-tight">Aumigo</span>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Buscar relatos" class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-low text-on-surface-variant hover:text-primary transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button aria-label="Filtrar" class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-low text-on-surface-variant hover:text-primary transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+</button>
+</div>
+</div>
+<!-- Header Title & Subtitle + CTA -->
+<div class="mt-2 flex flex-col gap-2">
+<div class="flex items-start justify-between">
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-on-surface">Avaliações &amp; Histórias</h1>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">Famílias transformadas pelo amor responsável</p>
+</div>
+</div>
+<!-- Quick Action CTA: Contar História -->
+<div class="mt-1">
+<button class="w-full py-2.5 px-4 bg-primary text-on-primary rounded-full font-label-md text-label-md flex items-center justify-center gap-2 shadow-sm hover:bg-primary-container active:scale-98 transition-all">
+<span class="material-symbols-outlined" data-icon="rate_review" data-weight="fill" style="font-variation-settings: 'FILL' 1;">rate_review</span>
+<span>Contar Minha História &amp; Avaliar</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Stream -->
+<main class="px-4 pt-4 space-y-5">
+<!-- 2. Resumo de Satisfação da Comunidade (Bento/Card Moderno) -->
+<section class="bg-surface-container-lowest border border-outline-variant/30 rounded-3xl p-5 shadow-sm relative overflow-hidden">
+<!-- Soft decorative background glow -->
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-primary-fixed/40 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex items-center justify-between border-b border-outline-variant/20 pb-4">
+<div class="flex items-center gap-3">
+<div class="w-14 h-14 rounded-2xl bg-primary-fixed flex flex-col items-center justify-center text-primary font-bold shadow-inner">
+<span class="text-headline-md font-headline-md leading-none">4.9</span>
+<div class="flex text-amber-600 text-xs mt-0.5">
+<span class="material-symbols-outlined text-[13px] leading-none" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<div>
+<div class="flex items-center gap-1 text-amber-700">
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-label-md font-label-md text-on-surface font-bold mt-0.5">Satisfação Excepcional</p>
+<p class="text-label-sm font-label-sm text-outline">Baseado em 1.280+ avaliações reais</p>
+</div>
+</div>
+<div class="text-right">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-xs" data-icon="verified" data-weight="fill" style="font-variation-settings: 'FILL' 1;">verified</span>
+              Auditado
+            </span>
+</div>
+</div>
+<!-- 3 Highlight Metric Pills -->
+<div class="grid grid-cols-2 gap-3 pt-4">
+<div class="bg-surface-container-low rounded-2xl p-3 border border-outline-variant/15 flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-base" data-icon="volunteer_activism">volunteer_activism</span>
+</div>
+<div>
+<p class="text-headline-sm font-headline-sm font-bold text-primary leading-tight">+3.400</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Vidas transformadas</p>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-2xl p-3 border border-outline-variant/15 flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-base" data-icon="health_and_safety">health_and_safety</span>
+</div>
+<div>
+<p class="text-headline-sm font-headline-sm font-bold text-primary leading-tight">99.2%</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Adaptação bem-sucedida</p>
+</div>
+</div>
+</div>
+<!-- Trust tags / Badges -->
+<div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-outline-variant/20">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-xs text-primary" data-icon="shield">shield</span>
+            Processo Seguro
+          </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-xs text-primary" data-icon="support_agent">support_agent</span>
+            Apoio Contínuo da ONG
+          </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-xs text-primary" data-icon="cruelty_free">cruelty_free</span>
+            Adaptação Saudável
+          </span>
+</div>
+</section>
+<!-- 3. Filtros Rápidos (Chips Scroll Horizontal) -->
+<section class="overflow-x-auto no-scrollbar -mx-4 px-4 flex gap-2">
+<button class="px-4 py-2 rounded-full bg-primary text-on-primary text-label-md font-label-md font-semibold shrink-0 shadow-sm transition-transform active:scale-95">
+          Todas (342)
+        </button>
+<button class="px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface text-label-md font-label-md shrink-0 transition-transform active:scale-95 flex items-center gap-1">
+<span>Cachorros</span> <span>🐶</span>
+</button>
+<button class="px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface text-label-md font-label-md shrink-0 transition-transform active:scale-95 flex items-center gap-1">
+<span>Gatos</span> <span>🐱</span>
+</button>
+<button class="px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface text-label-md font-label-md shrink-0 transition-transform active:scale-95 flex items-center gap-1">
+<span>ONGs Parceiras</span> <span>🏛️</span>
+</button>
+<button class="px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface text-label-md font-label-md shrink-0 transition-transform active:scale-95 flex items-center gap-1">
+<span>Com Fotos</span> <span>📸</span>
+</button>
+</section>
+<!-- 4. Feed de Depoimentos & Avaliações -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="text-headline-sm font-headline-sm font-bold text-on-surface">Histórias Recentes</h2>
+<span class="text-label-sm font-label-sm text-outline">Mais relevantes</span>
+</div>
+<!-- Avaliação 1: Mariana & Pipoca -->
+<article class="bg-surface-container-lowest border border-outline-variant/30 rounded-3xl p-4 shadow-sm hover:shadow-md transition-shadow">
+<!-- User header -->
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-3">
+<img class="w-11 h-11 rounded-full object-cover border border-outline-variant/40" data-alt="A portrait of a smiling woman with warm lighting, gentle daylight, cozy indoor setting, natural genuine expression, modern humanist portrait aesthetic with muted earthy tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1G0CvuCvlMK4o2vtnNBLXWFaXD6O-6Z1d5X2Yo5R-TVrad-63g0dpf9V3XsAZkLD77YrJCm2kqhT4ntdYsIXi1EIPO_4IZY2y0mycYCn1LhE6dEbcX-gp6KmYNmIs6x6yaBnlMvj1rrrH2WyV2_QzaBBadfrH932ecqxB9nDSs8kRt_fV6Iuszco3Ecvhi2ji6fbK3sUFhSlo_qENHqpVkOOIM56Cc0x4k3RonvjF080usaFy_Me3">
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-label-lg font-label-lg font-bold text-on-surface">Mariana &amp; Pipoca</span>
+<span class="material-symbols-outlined text-primary text-[17px]" data-icon="verified" data-weight="fill" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-label-sm font-label-sm text-outline">Vira-lata • Há 3 meses</span>
+<span class="text-outline-variant text-xs">•</span>
+<span class="inline-flex items-center text-xs font-semibold px-2 py-0.5 rounded-full bg-primary-fixed/50 text-on-primary-fixed-variant">
+                    Adoção Verificada
+                  </span>
+</div>
+</div>
+</div>
+<!-- 5 Estrelas -->
+<div class="flex text-amber-600">
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<!-- Relato textual -->
+<p class="text-body-sm font-body-sm text-on-surface mb-3 leading-relaxed">
+            "O Pipoca transformou totalmente a nossa casa! O suporte da equipe da <strong class="text-primary font-semibold">ONG Patinhas de Luz</strong> foi impecável desde a entrevista até o acompanhamento veterinário pós-adoção. Ele chegou um pouco tímido, mas hoje dorme aos meus pés e é puro chamego!"
+          </p>
+<!-- Imagem da nova vida do pet -->
+<div class="rounded-2xl overflow-hidden mb-3 border border-outline-variant/30">
+<img class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300" data-alt="A warm, sunlit photograph of a happy medium-sized mixed breed dog relaxing peacefully on a soft linen beige rug in a contemporary home living room. Warm gentle lighting, organic soft textures, heartwarming atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDu6yJV8n1WalHMLnghV87ui87NdX6iS-kJ_mu8yOfi0QDarGCTrcWsli6p5LIZqWc16ZeedUKDQ_yLIw4fkZzpqMZ4K-OsJWpUP3fT58QQ1VptasDw8VyCEct5FEI-1qgFh9ILU8mk4l0f1XQF2kXk9Ju3qNJIWnVhFDs0cdmWo4uihPpRWvdj398gF8Slg7k5ukKl2aY1Ju28n_EuhZA7xCY4OD_jiJAmsAfQp-2nfMTE-fooy7WM">
+</div>
+<!-- Card footer: Support NGO badge & Interactions -->
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/15 text-on-surface-variant">
+<div class="flex items-center gap-1.5 text-label-sm font-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-base text-primary" data-icon="home_health">home_health</span>
+<span>ONG Patinhas de Luz</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-1.5 text-label-sm font-label-sm px-3 py-1 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface active:scale-95 transition-all">
+<span class="material-symbols-outlined text-base text-secondary" data-icon="favorite" data-weight="fill" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span>Útil (48)</span>
+</button>
+<button aria-label="Compartilhar" class="w-8 h-8 rounded-full flex items-center justify-center bg-surface-container-low text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined text-base" data-icon="share">share</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Avaliação 2: Carlos & Thor -->
+<article class="bg-surface-container-lowest border border-outline-variant/30 rounded-3xl p-4 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-3">
+<img class="w-11 h-11 rounded-full object-cover border border-outline-variant/40" data-alt="Portrait of a friendly middle-aged man in casual clothes outdoors in a leafy park, soft diffused daylight, warm natural colors, kind smiling expression, warm modernist photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCc1EkgXeZwS12dlvHJdxFF-HdspP5D6sh4-_4GSn7zOaW8U8fBXY_-eM-m0XUHVMxhXQaq2X9w5YwW-tagjIlNeio2O_3_RWp7EgXpLdb4Gzcl-6IGY2JD4BPaYH2iO_10yIf4CAkTV1u0zkD3-Qz_Z14Z6c9uD-fXuZGSwNKaLrcEUhygA-84uup-F9l2kazRekhE-e7_H6ns4fG6XPhQpDlTbOnZsFv5PIEELzR3D4hVNNVuf_46">
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-label-lg font-label-lg font-bold text-on-surface">Carlos &amp; Thor</span>
+<span class="material-symbols-outlined text-primary text-[17px]" data-icon="verified" data-weight="fill" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-label-sm font-label-sm text-outline">Golden Resgatado • Há 1 mês</span>
+<span class="text-outline-variant text-xs">•</span>
+<span class="inline-flex items-center text-xs font-semibold px-2 py-0.5 rounded-full bg-primary-fixed/50 text-on-primary-fixed-variant">
+                    Adoção Verificada
+                  </span>
+</div>
+</div>
+</div>
+<div class="flex text-amber-600">
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface mb-3 leading-relaxed">
+            "Fiquei muito impressionado com a seriedade e transparência de todo o questionário no Aumigo. A resposta da <strong class="text-primary font-semibold">ONG Amigos dos Animais</strong> foi super rápida e cuidadosa. O Thor é um doce de cachorro, já está adaptado à rotina de caminhadas e à nova família."
+          </p>
+<div class="rounded-2xl overflow-hidden mb-3 border border-outline-variant/30">
+<img class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300" data-alt="A joyful rescued golden retriever dog sitting proudly in a sun-drenched suburban backyard with green grass, bathed in warm golden hour sunlight, happy panting expression, rich natural warm color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQK0GLUWbb49RtDCcbSBI_JMLPmo_J2Km8ZrQo4OUUik4a9NkXHTl0G78U4DhIzXbJ3GENMheNIaAT-M9SdTjDuYU4PakA4CQQKTMX_ngb71q44cPJjvPedI1g91T1sveZe-yCNMf0T5LGU-caq9e7oaeQkAFoPdHVvS7aEaH5PU0kdMRXxs3zch6vPHH7stL0GUuy0h0OacnWIaQV-kvJeTq54HrApfhdVtR-O7pk9hLBDGeCiw_8">
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/15 text-on-surface-variant">
+<div class="flex items-center gap-1.5 text-label-sm font-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-base text-primary" data-icon="home_health">home_health</span>
+<span>Amigos dos Animais</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-1.5 text-label-sm font-label-sm px-3 py-1 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface active:scale-95 transition-all">
+<span class="material-symbols-outlined text-base text-secondary" data-icon="favorite" data-weight="fill" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span>Útil (32)</span>
+</button>
+<button aria-label="Compartilhar" class="w-8 h-8 rounded-full flex items-center justify-center bg-surface-container-low text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined text-base" data-icon="share">share</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Avaliação 3: Juliana & Luna -->
+<article class="bg-surface-container-lowest border border-outline-variant/30 rounded-3xl p-4 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-3">
+<img class="w-11 h-11 rounded-full object-cover border border-outline-variant/40" data-alt="Close-up portrait of a young woman with warm brown eyes and soft smile in a bright sunny apartment setting, gentle warm ambient light, contemporary lifestyle photograph." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtjtZDVlh8mNcU9ynmRFoyV5KIU9V56zTCHTKZSWkgyo-Xg71hvkwIupbm58lKchwPSWvXgf3f3s9OXQe-YgNrvO_iphWHykekWmNH3Q6FLnEA0s81NVHSsRHsBBVjUuU22osfpPwuq2YCmAuTE24l59lQqTDhKmqVcoklPNO7RRDQfp64JNbiNKdZC8ev1OZDvkKG8kT07BlC5zoeUuppIQGc5R0IlaVESaOqD3DRDwlD2SHxIvwS">
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-label-lg font-label-lg font-bold text-on-surface">Juliana &amp; Luna</span>
+<span class="material-symbols-outlined text-primary text-[17px]" data-icon="verified" data-weight="fill" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-label-sm font-label-sm text-outline">Gatinha Tigrada • Há 2 semanas</span>
+<span class="text-outline-variant text-xs">•</span>
+<span class="inline-flex items-center text-xs font-semibold px-2 py-0.5 rounded-full bg-primary-fixed/50 text-on-primary-fixed-variant">
+                    Adoção Verificada
+                  </span>
+</div>
+</div>
+</div>
+<div class="flex text-amber-600">
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface mb-3 leading-relaxed">
+            "Primeira vez adotando um felino e recebi todas as orientações sobre redes de proteção e adaptação gradual. A Luna é carinhosa, ronrona sem parar e já virou dona do sofá! Processo acolhedor e feito com extremo amor."
+          </p>
+<div class="rounded-2xl overflow-hidden mb-3 border border-outline-variant/30">
+<img class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300" data-alt="A cute tabby cat curled up comfortably on a textured knitted throw blanket in an apartment, soft daylight coming through a nearby window, feeling safe and peaceful, cozy home interior." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtdJEl3dgUDvQrkJRrszS0siTNnb15m8qCyHgJ2qhxetY58pgDgiipTwgbB5Q4pIghwr0DvZ19pV0XNpeamr9mkSMzMfJiLK8VIfT4bOnaIth_5VouBAKadj_U6Nky2czbzd6XJh2WVAeQ_2OMUwXQVagLUPzHFBf5lhGNxpexq8dns7zd18ylMjQxS3_bDFiN6EED_WbEBPwE6X2IU4XNcKUg_EsOaDjUHf3dqVjzDIcl_ZDNXNui">
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/15 text-on-surface-variant">
+<div class="flex items-center gap-1.5 text-label-sm font-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-base text-primary" data-icon="home_health">home_health</span>
+<span>Instituto Focinhos com Amor</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-1.5 text-label-sm font-label-sm px-3 py-1 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface active:scale-95 transition-all">
+<span class="material-symbols-outlined text-base text-secondary" data-icon="favorite" data-weight="fill" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span>Útil (19)</span>
+</button>
+<button aria-label="Compartilhar" class="w-8 h-8 rounded-full flex items-center justify-center bg-surface-container-low text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined text-base" data-icon="share">share</span>
+</button>
+</div>
+</div>
+</article>
+</section>
+<!-- 5. Seção de Avaliações de ONGs Parceiras -->
+<section class="pt-2 pb-4">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="domain">domain</span>
+<h2 class="text-headline-sm font-headline-sm font-bold text-on-surface">ONGs Mais Bem Avaliadas</h2>
+</div>
+<a class="text-label-sm font-label-sm text-primary font-bold hover:underline" href="#">Ver todas</a>
+</div>
+<div class="space-y-3">
+<!-- ONG 1: Patinhas de Luz -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-4 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed/40 flex items-center justify-center text-primary font-bold">
+<span class="material-symbols-outlined text-2xl" data-icon="volunteer_activism">volunteer_activism</span>
+</div>
+<div>
+<h3 class="text-label-lg font-label-lg font-bold text-on-surface">ONG Patinhas de Luz</h3>
+<div class="flex items-center gap-1.5 mt-0.5">
+<div class="flex text-amber-600">
+<span class="material-symbols-outlined text-[14px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="text-label-sm font-label-sm font-bold text-on-surface">4.9</span>
+<span class="text-label-sm font-label-sm text-outline">(218 avaliações)</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-0.5">São Paulo • 430 adoções</p>
+</div>
+</div>
+<button class="px-3.5 py-1.5 rounded-full border border-outline-variant text-label-sm font-label-sm font-semibold text-primary hover:bg-surface-container transition-colors shrink-0">
+              Perfil
+            </button>
+</div>
+<!-- ONG 2: Instituto Focinhos com Amor -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-4 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-secondary-fixed/50 flex items-center justify-center text-secondary font-bold">
+<span class="material-symbols-outlined text-2xl" data-icon="favorite">favorite</span>
+</div>
+<div>
+<h3 class="text-label-lg font-label-lg font-bold text-on-surface">Instituto Focinhos com Amor</h3>
+<div class="flex items-center gap-1.5 mt-0.5">
+<div class="flex text-amber-600">
+<span class="material-symbols-outlined text-[14px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="text-label-sm font-label-sm font-bold text-on-surface">5.0</span>
+<span class="text-label-sm font-label-sm text-outline">(185 avaliações)</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-0.5">Campinas • 310 adoções</p>
+</div>
+</div>
+<button class="px-3.5 py-1.5 rounded-full border border-outline-variant text-label-sm font-label-sm font-semibold text-primary hover:bg-surface-container transition-colors shrink-0">
+              Perfil
+            </button>
+</div>
+</div>
+</section>
+</main>
+<!-- 6. Barra de Navegação Inferior FIXA (BottomNavBar) -->
+<!-- Segue rigidamente o padrão institucional do Aumigo com a aba 'Avaliações' ATIVA -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-md border-t border-outline-variant/30 shadow-lg px-2 py-1.5 flex justify-around items-center">
+<!-- 1: Início -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface px-3 py-1 transition-colors active:scale-95" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="home">home</span>
+<span class="text-label-sm font-label-sm mt-0.5">Início</span>
+</a>
+<!-- 2: Avaliações (ITEM ATIVO conforme solicitação) -->
+<a class="flex flex-col items-center justify-center bg-primary-fixed text-on-primary-fixed-variant rounded-full px-4 py-1 transition-all duration-200 shadow-sm active:scale-95" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-sm font-label-sm font-bold mt-0.5">Avaliações</span>
+</a>
+<!-- 3: Adotar -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface px-3 py-1 transition-colors active:scale-95" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="pets">pets</span>
+<span class="text-label-sm font-label-sm mt-0.5">Adotar</span>
+</a>
+<!-- 4: Processos -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface px-3 py-1 transition-colors active:scale-95" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="assignment">assignment</span>
+<span class="text-label-sm font-label-sm mt-0.5">Processos</span>
+</a>
+<!-- 5: Perfil -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface px-3 py-1 transition-colors active:scale-95" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="person">person</span>
+<span class="text-label-sm font-label-sm mt-0.5">Perfil</span>
+</a>
+</nav>
+</div>
+</body></html>

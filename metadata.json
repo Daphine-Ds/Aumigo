@@ -1,0 +1,6 @@
+{
+  "name": "Aumigo",
+  "description": "Plataforma de adoção responsável de cães e gatos conectando famílias preparadas a ONGs verificadas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

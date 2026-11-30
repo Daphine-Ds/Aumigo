@@ -1,0 +1,208 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-primary: var(--aumigo-primary);
+  --color-on-primary: var(--aumigo-on-primary);
+  --color-primary-container: var(--aumigo-primary-container);
+  --color-on-primary-container: var(--aumigo-on-primary-container);
+  --color-primary-fixed: var(--aumigo-primary-fixed);
+  --color-primary-fixed-dim: var(--aumigo-primary-fixed-dim);
+  --color-on-primary-fixed: var(--aumigo-on-primary-fixed);
+  --color-on-primary-fixed-variant: var(--aumigo-on-primary-fixed-variant);
+  --color-inverse-primary: var(--aumigo-inverse-primary);
+
+  --color-secondary: var(--aumigo-secondary);
+  --color-on-secondary: var(--aumigo-on-secondary);
+  --color-secondary-container: var(--aumigo-secondary-container);
+  --color-on-secondary-container: var(--aumigo-on-secondary-container);
+  --color-secondary-fixed: var(--aumigo-secondary-fixed);
+  --color-secondary-fixed-dim: var(--aumigo-secondary-fixed-dim);
+  --color-on-secondary-fixed: var(--aumigo-on-secondary-fixed);
+  --color-on-secondary-fixed-variant: var(--aumigo-on-secondary-fixed-variant);
+
+  --color-tertiary: var(--aumigo-tertiary);
+  --color-on-tertiary: var(--aumigo-on-tertiary);
+  --color-tertiary-container: var(--aumigo-tertiary-container);
+  --color-on-tertiary-container: var(--aumigo-on-tertiary-container);
+  --color-tertiary-fixed: var(--aumigo-tertiary-fixed);
+  --color-tertiary-fixed-dim: var(--aumigo-tertiary-fixed-dim);
+  --color-on-tertiary-fixed: var(--aumigo-on-tertiary-fixed);
+  --color-on-tertiary-fixed-variant: var(--aumigo-on-tertiary-fixed-variant);
+
+  --color-background: var(--aumigo-background);
+  --color-on-background: var(--aumigo-on-background);
+  --color-surface: var(--aumigo-surface);
+  --color-surface-bright: var(--aumigo-surface-bright);
+  --color-surface-dim: var(--aumigo-surface-dim);
+  --color-surface-tint: var(--aumigo-surface-tint);
+  --color-surface-variant: var(--aumigo-surface-variant);
+  --color-surface-container-lowest: var(--aumigo-surface-container-lowest);
+  --color-surface-container-low: var(--aumigo-surface-container-low);
+  --color-surface-container: var(--aumigo-surface-container);
+  --color-surface-container-high: var(--aumigo-surface-container-high);
+  --color-surface-container-highest: var(--aumigo-surface-container-highest);
+  --color-on-surface: var(--aumigo-on-surface);
+  --color-on-surface-variant: var(--aumigo-on-surface-variant);
+  --color-inverse-surface: var(--aumigo-inverse-surface);
+  --color-inverse-on-surface: var(--aumigo-inverse-on-surface);
+  --color-outline: var(--aumigo-outline);
+  --color-outline-variant: var(--aumigo-outline-variant);
+  --color-error: var(--aumigo-error);
+  --color-on-error: var(--aumigo-on-error);
+  --color-error-container: var(--aumigo-error-container);
+  --color-on-error-container: var(--aumigo-on-error-container);
+}
+
+:root {
+  --aumigo-primary: #335331;
+  --aumigo-on-primary: #ffffff;
+  --aumigo-primary-container: #4a6b47;
+  --aumigo-on-primary-container: #c4eabd;
+  --aumigo-primary-fixed: #c7edbf;
+  --aumigo-primary-fixed-dim: #abd0a5;
+  --aumigo-on-primary-fixed: #022106;
+  --aumigo-on-primary-fixed-variant: #2e4e2d;
+  --aumigo-inverse-primary: #abd0a5;
+
+  --aumigo-secondary: #9a442d;
+  --aumigo-on-secondary: #ffffff;
+  --aumigo-secondary-container: #fc9174;
+  --aumigo-on-secondary-container: #742814;
+  --aumigo-secondary-fixed: #ffdbd2;
+  --aumigo-secondary-fixed-dim: #ffb4a1;
+  --aumigo-on-secondary-fixed: #3c0800;
+  --aumigo-on-secondary-fixed-variant: #7c2e19;
+
+  --aumigo-tertiary: #763c00;
+  --aumigo-on-tertiary: #ffffff;
+  --aumigo-tertiary-container: #935318;
+  --aumigo-on-tertiary-container: #ffd9be;
+  --aumigo-tertiary-fixed: #ffdcc4;
+  --aumigo-tertiary-fixed-dim: #ffb780;
+  --aumigo-on-tertiary-fixed: #2f1400;
+  --aumigo-on-tertiary-fixed-variant: #6f3800;
+
+  --aumigo-background: #f9f9fb;
+  --aumigo-on-background: #1a1c1e;
+  --aumigo-surface: #f9f9fb;
+  --aumigo-surface-bright: #f9f9fb;
+  --aumigo-surface-dim: #d9dadc;
+  --aumigo-surface-tint: #466643;
+  --aumigo-surface-variant: #e2e2e5;
+  --aumigo-surface-container-lowest: #ffffff;
+  --aumigo-surface-container-low: #f3f3f6;
+  --aumigo-surface-container: #edeef0;
+  --aumigo-surface-container-high: #e8e8ea;
+  --aumigo-surface-container-highest: #e2e2e5;
+  --aumigo-on-surface: #1a1c1e;
+  --aumigo-on-surface-variant: #424840;
+  --aumigo-inverse-surface: #2f3133;
+  --aumigo-inverse-on-surface: #f0f0f3;
+  --aumigo-outline: #73796f;
+  --aumigo-outline-variant: #c2c8bd;
+  --aumigo-error: #ba1a1a;
+  --aumigo-on-error: #ffffff;
+  --aumigo-error-container: #ffdad6;
+  --aumigo-on-error-container: #93000a;
+}
+
+.dark {
+  --aumigo-primary: #abd0a5;
+  --aumigo-on-primary: #0f2c0e;
+  --aumigo-primary-container: #3a5b37;
+  --aumigo-on-primary-container: #d8f6d2;
+  --aumigo-primary-fixed: #274425;
+  --aumigo-primary-fixed-dim: #3d5d3a;
+  --aumigo-on-primary-fixed: #e2f9dd;
+  --aumigo-on-primary-fixed-variant: #c7edbf;
+  --aumigo-inverse-primary: #335331;
+
+  --aumigo-secondary: #ffb4a1;
+  --aumigo-on-secondary: #5c1908;
+  --aumigo-secondary-container: #7c2e19;
+  --aumigo-on-secondary-container: #ffdbd2;
+  --aumigo-secondary-fixed: #5c2010;
+  --aumigo-secondary-fixed-dim: #7c2e19;
+  --aumigo-on-secondary-fixed: #ffdbd2;
+  --aumigo-on-secondary-fixed-variant: #ffdbd2;
+
+  --aumigo-tertiary: #ffb780;
+  --aumigo-on-tertiary: #4c2500;
+  --aumigo-tertiary-container: #6f3800;
+  --aumigo-on-tertiary-container: #ffdcc4;
+  --aumigo-tertiary-fixed: #542a04;
+  --aumigo-tertiary-fixed-dim: #6f3800;
+  --aumigo-on-tertiary-fixed: #ffdcc4;
+  --aumigo-on-tertiary-fixed-variant: #ffdcc4;
+
+  --aumigo-background: #131614;
+  --aumigo-on-background: #eef1ed;
+  --aumigo-surface: #131614;
+  --aumigo-surface-bright: #242925;
+  --aumigo-surface-dim: #0f110f;
+  --aumigo-surface-tint: #abd0a5;
+  --aumigo-surface-variant: #2c312d;
+  --aumigo-surface-container-lowest: #1b1f1c;
+  --aumigo-surface-container-low: #202521;
+  --aumigo-surface-container: #262b27;
+  --aumigo-surface-container-high: #2e342f;
+  --aumigo-surface-container-highest: #373e38;
+  --aumigo-on-surface: #eef1ed;
+  --aumigo-on-surface-variant: #c4cbc2;
+  --aumigo-inverse-surface: #e4e7e3;
+  --aumigo-inverse-on-surface: #1a1c1e;
+  --aumigo-outline: #90978d;
+  --aumigo-outline-variant: #3f463e;
+  --aumigo-error: #ffb4ab;
+  --aumigo-on-error: #690005;
+  --aumigo-error-container: #93000a;
+  --aumigo-on-error-container: #ffdad6;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 1;
+  user-select: none;
+}
+
+.material-symbols-outlined.fill-icon {
+  font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background-color: #c2c8bd;
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
